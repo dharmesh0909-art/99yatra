@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>You are offline – 99yatra</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1A2550">
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1A2550;color:#fff;font:17px/1.6 Mukta,system-ui,sans-serif;padding:24px;text-align:center}
+main{max-width:380px}.road{height:4px;margin:0 auto 26px;width:150px;background:repeating-linear-gradient(90deg,#F5B731 0 24px,transparent 24px 42px)}
+h1{font:400 30px/1.2 "Yatra One",Georgia,serif;margin:0 0 10px}p{margin:0 0 20px;color:#C5CDE8}
+button{font:inherit;font-weight:700;background:#F5B731;color:#111A3B;border:0;border-radius:10px;padding:12px 26px;min-height:48px;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{display:block;margin-top:26px;color:#C5CDE8;font-size:14px}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="assets/ytheme.css?v=2"><link rel="stylesheet" href="assets/ysite.css?v=2"><script src="assets/ytheme.js?v=3"></script></head><body><main><div class="road"></div><h1>No internet right now</h1><p>Check your mobile data or Wi-Fi, then try again.</p><button id="r">Try again</button><small>On a trip and in danger? Call 112 now.</small></main>
+<script>
+/* In the Android app this page is opened from the app files; there "Try again" goes to the site. Keep the address in step with MainActivity.HOME. */
+document.getElementById("r").onclick=function(){if(location.protocol==="file:")location.href=(window.MangalNative&&MangalNative.getStartUrl?MangalNative.getStartUrl():"https://99yatra.in/");else location.reload()};
+window.addEventListener("online",function(){document.getElementById("r").click()});
+</script></body></html>

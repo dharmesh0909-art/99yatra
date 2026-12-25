@@ -1,0 +1,83 @@
+/* 99yatra.in v9.4 — CRM: plans & boost, KYC, cancellation policy, stay/tour GST bills (partners); my attendance (drivers); plans/referrals and KYC review (admin) */
+(function(){
+const M=n=>"₹"+Number(n||0).toLocaleString("en-IN"),$i=id=>document.getElementById(id),re=t=>{tab=t;go()};
+const add=(r,list,at)=>{if(TABS[r])list.forEach(t=>{if(!TABS[r].includes(t))TABS[r].splice(Math.min(at,TABS[r].length),0,t)})};
+add("owner",["plans","kyc","policy","bills99"],2);add("manager",["kyc","bills99"],2);add("driver",["mytime"],1);add("manager",["mytime"],9);add("admin",["plansadm","kycadm"],2);
+Object.assign(NAME,{plans:"💎 Plans & boost",kyc:"✓ Get verified (KYC)",policy:"📜 Cancellation policy",bills99:"🧾 Stay & tour bills",mytime:"🕒 My attendance & pay",plansadm:"💎 Plans, boost & referrals",kycadm:"🪪 KYC review"});
+async function rzp(o,verifyAction,after){
+ if(!window.Razorpay)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://checkout.razorpay.com/v1/checkout.js";s.onload=ok;s.onerror=()=>no(new Error("Could not open payment. Check your internet."));document.head.appendChild(s)});
+ new Razorpay({key:o.key,order_id:o.order_id,amount:o.amount,currency:"INR",name:o.name,description:o.desc,prefill:{name:o.uname,contact:o.phone},theme:{color:"#f5b400"},
+  handler:async r=>{try{await api(verifyAction,{order_id:r.razorpay_order_id,payment_id:r.razorpay_payment_id,signature:r.razorpay_signature});toast("✅ Payment received. Activated.");after()}catch(e){toast(e.message)}}}).open()}
+
+/* ---- plans & boost ---- */
+let P=null;
+V.plans=async()=>{P=await api("plan_list");const mine=Object.fromEntries(P.mine.map(m=>[m.fkey,m.until])),today=new Date().toISOString().slice(0,10),lab=Object.fromEntries(P.feats.map(f=>[f.fkey,f.label]));
+ const live=k=>mine[k]&&mine[k]>=today;
+ return `${P.online?"":`<div class="card" style="border-left:4px solid #e0a000">Online payment for plans is not switched on yet. Call or WhatsApp the 99yatra team to activate a plan.</div>`}
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">${P.plans.map(p=>`<div class="card"><h3 style="margin:0">${esc(p.name)}</h3><div style="font-size:26px;font-weight:800;margin:6px 0">${M(p.price)}<small class="mut" style="font-size:13px"> / ${p.days} days</small></div><p class="mut" style="margin:0 0 8px">${esc(p.note||"")}</p><ul style="padding-left:18px;margin:0 0 10px">${p.feat_list.map(f=>`<li>${esc(lab[f]||f)}${live(f)?" ✅":""}</li>`).join("")}</ul>
+  ${U.role==="owner"?`<select id="pm_${p.pkey}"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select> <button class="cta" ${P.online?"":"disabled"} onclick="y99Buy('plan:${p.pkey}','pm_${p.pkey}')">Buy</button>`:""}</div>`).join("")}</div>
+ <h3>Single features</h3>${tbl(["Feature","Price","Status",""],P.feats.filter(f=>+f.paid&&+f.on_).map(f=>[esc(f.label),M(f.price)+" / "+esc(f.unit||"month"),live(f.fkey)?tag("active till "+mine[f.fkey],"ok"):tag("locked","warn"),U.role==="owner"&&P.online?`<button class="sm" onclick="y99Buy('feat:${f.fkey}')">Buy 1 month</button>`:""]))}
+ <h3>🚀 Boost a listing</h3><div class="card"><p class="mut" style="margin-top:0">Your listing shows first on 99yatra.in with a small “Sponsored” label. ${M(P.boost_price)} per week.</p>
+ ${U.role==="owner"?`<select id="bst">${["vehicle","stay","tour"].flatMap(k=>P.items[k].map(x=>`<option value="${k}:${x.id}">${k}: ${esc(x.t)}</option>`)).join("")}</select> <select id="bsw"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4">4 weeks</option></select> <button class="cta" ${P.online?"":"disabled"} onclick="y99Buy('boost:'+document.getElementById('bst').value,'bsw')">Boost</button>`:""}
+ ${P.boosts.length?`<p>Live boosts: ${P.boosts.map(b=>esc(b.kind+" #"+b.item_id+" till "+b.until)).join(", ")}</p>`:""}</div>`};
+window.y99Buy=async(what,sel)=>{try{const o=await api("plan_buy",{what,months:sel?+$i(sel).value:1});await rzp(o,"plan_verify",()=>re("plans"))}catch(e){toast(e.message)}};
+
+/* ---- KYC ---- */
+V.kyc=async()=>{const d=await api("kyc_me"),k=d.kyc,KD=d.need.kinds,intl=d.country!=="IN";
+ return `<div class="card"><h3 style="margin-top:0">${+d.verified?"✅ Your business is verified":"Get the ✓ Verified badge"}</h3>
+ <p class="mut">Customers trust verified partners more. ${intl?`Partner outside India — upload: <b>owner passport / national ID</b>, <b>business registration / trade licence</b>, and one of <b>tax ID (VAT / TRN / EIN / ABN)</b>, <b>tourism licence</b> or <b>bank letter</b>. After that the 99yatra team does a short <b>WhatsApp video call</b>: show your passport and your office or vehicles. Documents in another language: add an English translation.`:`Upload: <b>owner ID proof</b> + one business proof (<b>PAN</b>, <b>GST</b> or <b>Udyam / shop licence</b>). Drivers: driving licence and police verification.`} Files stay private on the 99yatra server — only you and the 99yatra admin can open them.</p>
+ ${intl?`<p>Country: <b>${esc(d.country)}</b> — <a href="#" onclick="tab='geo';go();return false">change</a></p>`:""}
+ ${k?`<p>Status: ${tag(k.status,k.status==="approved"?"ok":k.status==="rejected"?"bad":"warn")} ${k.note?"— "+esc(k.note):""}</p>`:""}
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end">
+ <label class="fl">Document for<select id="kd_o"><option value="agency:0">My business</option>${d.drivers.map(x=>`<option value="driver:${x.id}">Driver: ${esc(x.name)}</option>`).join("")}</select></label>
+ <label class="fl">Type<select id="kd_k">${KD.map(x=>`<option>${x}</option>`).join("")}</select></label>
+ <label class="fl">Valid till (optional)<input id="kd_e" type="date"></label><label class="fl">File (PDF/JPG/PNG, 3 MB)<input id="kd_f" type="file" accept="application/pdf,image/jpeg,image/png"></label></div>
+ <p><button class="cta" onclick="y99KUp()">Upload</button> ${U.role==="owner"?`<button onclick="y99KSub()">Send for verification</button>`:""}</p></div>
+ ${tbl(["Document","For","Valid till","Uploaded",""],d.docs.map(x=>[esc(x.kind),esc(x.owner_type),esc(x.expires_on||"—"),esc(String(x.created_at).slice(0,10)),`<a class="sm" target="_blank" href="../api.php?a=doc_file&id=${x.id}">Open</a>`]))}`};
+window.y99KUp=async()=>{const f=$i("kd_f").files[0];if(!f){toast("Choose a file.");return}const [ot,oi]=$i("kd_o").value.split(":"),fd=new FormData();fd.append("owner_type",ot);fd.append("owner_id",oi);fd.append("kind",$i("kd_k").value);fd.append("expires_on",$i("kd_e").value);fd.append("file",f);
+ try{const r=await fetch("../api.php?a=doc_upload",{method:"POST",body:fd,credentials:"same-origin"}),j=await r.json();if(j.error)throw new Error(j.error);toast("Uploaded.");re("kyc")}catch(e){toast(e.message)}};
+window.y99KSub=async()=>{try{await api("kyc_submit",{});toast("Sent. The 99yatra team will check it.");re("kyc")}catch(e){toast(e.message)}};
+
+/* ---- cancellation policy ---- */
+V.policy=async()=>{const p=await api("policy_get&ag="+U.agency_id);
+ return `<div class="card"><h3 style="margin-top:0">Cancellation & refund policy</h3><p class="mut">Customers see this on your cab, stay and tour pages before they book. Write it plainly: until when it is free, how much is kept after that, and how fast you refund.</p>
+ <textarea id="pol_t" rows="6" maxlength="1000" style="width:100%" placeholder="Example: Full refund if cancelled 48 hours before check-in / travel. 50% refund between 48 and 24 hours. No refund within 24 hours or for no-show. Refunds are sent by UPI within 5 working days.">${esc(p.text||"")}</textarea>
+ ${p.cab?`<p class="mut">Your cab rule (from cab settings) is also shown: ${esc(p.cab)}</p>`:""}<button class="cta" onclick="y99Pol()">Save policy</button></div>`};
+window.y99Pol=async()=>{try{await api("policy_save",{text:$i("pol_t").value});toast("Saved.")}catch(e){toast(e.message)}};
+
+/* ---- stay & tour GST bills ---- */
+V.bills99=async()=>{const d=await api("y99_inv_list");const link=t=>new URL("../y99bill.html?k="+t,location.href).href;
+ return `<h3 style="margin-top:0">Bookings without a bill (${d.todo.length})</h3>${tbl(["Booking","Customer","Date","Amount",""],d.todo.map(b=>[`${esc(b.title)}<br><small class="mut">${b.kind} #${b.id}</small>`,esc(b.cust),esc(b.d),M(b.total),`<button class="sm" onclick="y99Bill('${b.kind}',${b.id})">Make GST bill</button>`]))}
+ <h3>Bills</h3>${tbl(["No.","Customer","Total","Date",""],d.bills.map(b=>[esc(b.inv_no),esc(b.cust),M(b.total),esc(String(b.created).slice(0,10)),`<a class="sm" target="_blank" href="${link(b.token)}">Open / print</a> <a class="sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Your bill: "+link(b.token))}">WhatsApp</a>`]))}`};
+window.y99Bill=(k,id)=>{const d=$i("dlg");d.innerHTML=`<h3>GST bill for ${k} #${id}</h3><label class="fl">GST %<select id="gb_p"><option>0</option><option selected>5</option><option>12</option><option>18</option></select></label><label class="fl">Customer GSTIN (optional)<input id="gb_g" maxlength="15"></label><label><input type="checkbox" id="gb_i"> Customer is in another state (IGST)</label><p><button class="cta" onclick="y99BillGo('${k}',${id})">Make bill</button> <button onclick="this.closest('dialog').close()">Cancel</button></p><p class="mut">The booking amount is treated as GST-inclusive.</p>`;d.showModal()};
+window.y99BillGo=async(k,id)=>{try{const r=await api("y99_inv_make",{kind:k,id,gst_pct:+$i("gb_p").value,gstin:$i("gb_g").value,interstate:$i("gb_i").checked?1:0});$i("dlg").close();window.open("../y99bill.html?k="+r.token,"_blank");re("bills99")}catch(e){toast(e.message)}};
+
+/* ---- driver: my attendance & pay ---- */
+V.mytime=async()=>{const d=await api("drv_me");
+ return `<div class="card" style="text-align:center"><h3 style="margin-top:0">Today</h3>${d.today?`<p style="font-size:20px">Marked: <b>${{P:"Present",H:"Half day",A:"Absent",L:"Paid leave"}[d.today]}</b></p>`:""}
+ <button class="cta" style="font-size:18px;padding:14px 22px" onclick="y99Me('P')">✅ I am present today</button> <button onclick="y99Me('H')">Half day</button></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">${[["Earned this month",M(d.earned)],["Advance",M(d.pay.advance)],["Paid",M(d.pay.salary)],["Balance",M(d.balance)]].map(([l,v])=>`<div class="card"><small class="mut">${l}</small><h2 style="margin:4px 0">${v}</h2></div>`).join("")}</div>
+ <div class="card"><b>${d.month}</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">${Array.from({length:d.days},(_,i)=>`<span style="width:30px;text-align:center;border-radius:6px;padding:4px 0;background:${{P:"#c8f0d2",H:"#fde8b0",A:"#f8c9c9",L:"#cfe0ff"}[d.att[i+1]]||"#eee"};color:#111">${i+1}<br><b>${d.att[i+1]||""}</b></span>`).join("")}</div><p class="mut">Salary: ${M(d.monthly)}/month${d.day_rate?" + "+M(d.day_rate)+"/day":""}. Ask your manager if something is wrong.</p></div>`};
+window.y99Me=async st=>{try{await api("drv_att",{st});toast("Marked.");re("mytime")}catch(e){toast(e.message)}};
+
+/* ---- admin: plans, boost, referrals, platform Razorpay ---- */
+V.plansadm=async()=>{const d=await api("plan_admin");const fl=d.feats;
+ return `<div class="card"><h3 style="margin-top:0">99yatra's Razorpay (plans & boosts are paid to you)</h3><p>${d.key?`Now: <b>${esc(d.key)}</b>`:"Not set — partners cannot pay online for plans yet."}</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px"><label class="fl">Key ID<input id="pk_i" placeholder="rzp_live_..."></label><label class="fl">Key Secret<input id="pk_s" type="password" autocomplete="off"></label></div><button class="cta" style="margin-top:8px" onclick="y99PK()">Save keys</button></div>
+ <h3>Plans</h3>${d.plans.map(p=>`<div class="card" data-plan="${esc(p.pkey)}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px"><label class="fl">Name<input class="p_name" value="${esc(p.name)}"></label><label class="fl">Price ₹<input class="p_price" type="number" value="${p.price}"></label><label class="fl">Days<input class="p_days" type="number" value="${p.days}"></label><label class="fl">Note<input class="p_note" value="${esc(p.note||"")}"></label><label class="fl">Show<select class="p_active"><option value="1" ${+p.active?"selected":""}>Yes</option><option value="0" ${+p.active?"":"selected"}>No</option></select></label></div>
+  <div style="margin:8px 0">${fl.map(f=>`<label style="margin-right:10px;white-space:nowrap"><input type="checkbox" class="p_f" value="${f.fkey}" ${p.feats.split(",").includes(f.fkey)?"checked":""}> ${esc(f.label)}</label>`).join("")}</div><button class="sm" onclick="y99PlanSave(this,'${esc(p.pkey)}',${p.sort})">Save plan</button></div>`).join("")}
+ <div class="card"><label class="fl" style="max-width:220px">Boost price per week (₹)<input id="bp" type="number" value="${d.boost_price}"></label><label class="fl" style="max-width:420px;margin-top:8px">Referral reward (shown to customers, you pay it)<input id="rr" value="${esc(d.ref_reward)}" placeholder="e.g. ₹100 UPI cashback to both"></label><button class="cta" style="margin-top:8px" onclick="y99Cfg()">Save</button></div>
+ <h3>Referrals to reward (friend took a first trip)</h3>${tbl(["Friend","Invited by","Qualified",""],d.refs.map(r=>[esc(r.name)+"<br><small class='mut'>"+esc(r.phone)+"</small>",esc(r.by_name)+"<br><small class='mut'>"+esc(r.by_phone)+"</small>",esc(String(r.qualified).slice(0,10)),+r.rewarded?tag("rewarded","ok"):`<button class="sm" onclick="y99Rw(${r.user_id})">Mark rewarded</button>`]))}
+ <h3>Plan & boost payments</h3>${tbl(["Date","Partner","What","Amount","Payment ID"],d.paid.map(p=>[esc(String(p.created).slice(0,16)),esc(p.org),esc(p.ref),M(p.amount),esc(p.pay_id||"")]))}`};
+window.y99PK=async()=>{try{await api("plan_admin_save",{key_id:$i("pk_i").value.trim(),secret:$i("pk_s").value.trim()});toast("Saved.");re("plansadm")}catch(e){toast(e.message)}};
+window.y99PlanSave=async(b,k,sort)=>{const c=b.closest("[data-plan]"),g=s=>c.querySelector(s).value;try{await api("plan_admin_save",{plan:{pkey:k,name:g(".p_name"),price:+g(".p_price"),days:+g(".p_days"),note:g(".p_note"),active:+g(".p_active"),sort,feats:[...c.querySelectorAll(".p_f:checked")].map(x=>x.value)}});toast("Plan saved.")}catch(e){toast(e.message)}};
+window.y99Cfg=async()=>{try{await api("plan_admin_save",{boost_price:+$i("bp").value,ref_reward:$i("rr").value});toast("Saved.")}catch(e){toast(e.message)}};
+window.y99Rw=async id=>{try{await api("plan_admin_save",{rewarded:id});re("plansadm")}catch(e){toast(e.message)}};
+
+/* ---- admin: KYC review ---- */
+V.kycadm=async()=>{const l=await api("kyc_queue");window._kq=l;
+ return `<div class="card"><p class="mut" style="margin:0">India: owner ID + PAN/GST/Udyam. Outside India: passport, trade licence and a tax ID / tourism licence / bank letter, <b>plus a WhatsApp video call</b> (owner shows the passport and the office or vehicles) before you approve.</p></div>`+tbl(["Partner","Sent","Docs","Status",""],l.map(k=>[`<b>${esc(k.org)}</b> ${k.country!=="IN"?`<span class="tag warn">🌍 ${esc(k.country)}</span>`:""}<br><small class="mut">${esc(k.city||"")}${k.gstin?" · GSTIN "+esc(k.gstin):""}${+k.video_ok?" · 🎥 video done":""}</small>`,esc(String(k.submitted||"").slice(0,16)),`<a href="#" onclick="y99KDocs(${k.agency_id});return false">${k.docs} files</a>`,tag(k.status,k.status==="approved"?"ok":k.status==="rejected"?"bad":"warn"),
+  `<button class="sm" onclick="y99KD(${k.agency_id},1)">Approve ✓</button> <button class="sm" onclick="y99KD(${k.agency_id},0)">Needs changes</button>`]))+`<div id="kdocs"></div>`};
+window.y99KDocs=async ag=>{try{const l=await api("kyc_docs&ag="+ag);$i("kdocs").innerHTML="<h3>Documents</h3>"+tbl(["Type","For","Valid till",""],l.map(x=>[esc(x.kind),esc(x.owner_type+(x.owner_type==="driver"?" #"+x.owner_id:"")),esc(x.expires_on||"—"),`<a class="sm" target="_blank" href="../api.php?a=doc_file&id=${x.id}">Open</a>`]))}catch(e){toast(e.message)}};
+window.y99KD=async(ag,ok)=>{let note="",video_ok=0;const k=(window._kq||[]).find(x=>+x.agency_id===ag)||{};if(!ok){note=prompt("What should the partner fix?")||"";if(!note)return}else if(k.country&&k.country!=="IN"){if(!confirm("Partner outside India: did you finish the WhatsApp video call (passport + office / vehicles shown)?"))return;video_ok=1}try{await api("kyc_decide",{agency_id:ag,ok,note,video_ok});toast(ok?"Verified.":"Sent back.");re("kycadm")}catch(e){toast(e.message)}};
+})();

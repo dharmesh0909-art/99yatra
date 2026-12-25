@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Tax invoice – 99yatra.in</title>
+<style>body{font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif;color:#111;background:#f4f5f7;margin:0}.p{max-width:760px;margin:20px auto;background:#fff;padding:28px;border-radius:12px}
+h1{font-size:20px;margin:0}table{width:100%;border-collapse:collapse;margin:16px 0}td,th{border-bottom:1px solid #e5e7eb;padding:8px;text-align:left}td.r,th.r{text-align:right}
+.g{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.m{color:#666}.b{margin-top:18px}button{padding:10px 16px;border-radius:8px;border:0;background:#111;color:#fff;cursor:pointer}
+@media print{body{background:#fff}.p{margin:0;box-shadow:none}.np{display:none}}</style></head><body><div class="p" id="v">Loading…</div>
+<script>
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),M=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+fetch("api.php?a=y99_inv_public&k="+encodeURIComponent(new URLSearchParams(location.search).get("k")||"")).then(r=>r.json()).then(i=>{
+ if(i.error)throw new Error(i.error);
+ document.getElementById("v").innerHTML=`<div class="g"><div><h1>${e(i.org)}</h1><div class="m">${e(i.address||"")}${i.pub_phone?"<br>📞 "+e(i.pub_phone):""}${i.ag_gstin?"<br>GSTIN: "+e(i.ag_gstin):""}</div></div>
+ <div style="text-align:right"><h1>${i.ag_gstin?"Tax invoice":"Bill"}</h1><div>No. <b>${e(i.inv_no)}</b><br>Date ${e(String(i.created).slice(0,10))}</div></div></div>
+ <div class="b"><b>Bill to:</b> ${e(i.cust)}${i.phone?" · "+e(i.phone):""}${i.gstin?"<br>GSTIN: "+e(i.gstin):""}</div>
+ <table><tr><th>Description</th><th class="r">Amount</th></tr><tr><td>${e(i.item)}<br><small class="m">SAC ${i.kind==="stay"?"996311":"998555"}</small></td><td class="r">${M(i.taxable)}</td></tr>
+ ${+i.cgst?`<tr><td class="r">CGST ${i.gst_pct/2}%</td><td class="r">${M(i.cgst)}</td></tr><tr><td class="r">SGST ${i.gst_pct/2}%</td><td class="r">${M(i.sgst)}</td></tr>`:""}
+ ${+i.igst?`<tr><td class="r">IGST ${i.gst_pct}%</td><td class="r">${M(i.igst)}</td></tr>`:""}
+ <tr><th class="r">Total</th><th class="r">${M(i.total)}</th></tr></table>
+ <p class="m">Booked through 99yatra.in. This bill is issued by ${e(i.org)}.</p><p class="np"><button onclick="print()">🖨️ Print / Save as PDF</button></p>`;
+}).catch(x=>{document.getElementById("v").textContent=x.message});
+</script><script src="assets/ytr.js?v=1" defer></script>
+</body></html>

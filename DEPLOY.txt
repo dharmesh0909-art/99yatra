@@ -1,0 +1,25 @@
+99yatra.in — v10.4.2 deploy (update)
+==================================
+What is new (v9.3 to v10.4.2): payments, reviews, trip cart, alerts, staff, plans/KYC/referrals/coupons,
+business-type panels, social hub + trip groups, visa panel, 20 languages, 111 countries, manual OTP verify,
+terms + trust score, sub-admins, reels/news/events, global SEO/GEO (/travel pages, llms.txt),
+one theme for the whole site + 10 admin themes, 5 with Light/Medium/Dark tone (CRM -> Site theme).
+
+1) Windows CMD — send the zip to the server
+scp -i "%USERPROFILE%\Downloads\ssh-key-2026-12-05.key" "%USERPROFILE%\Downloads\99yatra-v10.4.2.zip" ubuntu@129.225.111.28:~/
+
+2) Log in to the server
+ssh -i "%USERPROFILE%\Downloads\ssh-key-2026-12-05.key" ubuntu@129.225.111.28
+
+3) On the server
+cd ~ && rm -rf 99yatra && unzip -o -q 99yatra-v10.4.2.zip && bash 99yatra/deploy/install.sh
+
+Kept as they are: config.php, uploads/, private/, backups/. New tables are made on first visit. nginx rules are applied by install.sh.
+
+4) Check
+https://99yatra.in   https://99yatra.in/travel   https://99yatra.in/llms.txt   https://99yatra.in/crm/ (admin -> Site theme)
+
+Admin password forgotten? On the server (change MeraNaya#2026 to your own):
+H=$(php -r 'echo password_hash($argv[1], PASSWORD_DEFAULT);' 'MeraNaya#2026'); sudo mysql yatra -e "UPDATE users SET password_hash='$H' WHERE role='admin'; SELECT name, phone FROM users WHERE role='admin';"
+
+Note: the zip contains config.php with your keys — do not share it.

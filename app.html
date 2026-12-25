@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>99yatra apps – Customer app & Partner app (Android)</title>
+<meta name="description" content="Download the 99yatra Android apps: the customer app to book cabs, stays and tours, and the Partner app for agencies, hotels and drivers (CRM, bookings, attendance).">
+<link rel="canonical" href="https://99yatra.in/app.html"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1220">
+<style>
+:root{--bg:#0b1220;--card:#121b2e;--line:#22304d;--ink:#eef2ff;--mut:#9aa7c2;--gold:#f5b400}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--gold)}.wrap{max-width:980px;margin:0 auto;padding:22px 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}header img{height:42px}
+h1{font-size:30px;margin:26px 0 6px}.lead{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2{margin:0 0 4px;font-size:21px}.card ul{padding-left:18px;color:var(--mut);margin:12px 0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#111;font-weight:700;padding:12px 18px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.s{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.qr{background:#fff;border-radius:10px;padding:8px;width:132px;height:132px;margin-top:14px}
+.card[data-accent]{border-color:var(--gold)}.steps{counter-reset:s}.steps li{margin:6px 0}small{color:var(--mut)}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="assets/ytheme.css?v=2"><link rel="stylesheet" href="assets/ysite.css?v=2"><script src="assets/ytheme.js?v=3"></script></head><body><div class="wrap">
+<header><a href="./"><img src="assets/logo-99yatra.png" alt="99yatra.in" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'99yatra.in'}))"></a><a href="./">← Back to 99yatra.in</a></header>
+<div id="pg"></div><div id="y99offers" style="margin:18px 0"></div></div>
+<script src="assets/config.js"></script>
+<script>
+/* Everything on this page can be changed by the admin: CRM → 📲 Apps page. These are only the starting texts. */
+window.APPS_DEFAULT={title:"Get the 99yatra apps",lead:"Two free Android apps. Same account as the website — log in with the same phone number.",
+ seo_title:"99yatra apps – Customer app & Partner app (Android)",seo_desc:"Download the 99yatra Android apps: the customer app to book cabs, stays and tours, and the Partner app for agencies, hotels and drivers.",pwa:1,show_steps:1,
+ cards:[
+  {show:1,icon:"🧳",title:"99yatra — Customer app",sub:"For travellers",points:["Book cabs, hotels, homestays and tour packages","Trip planner, trip cart and saved price alerts","Live trip tracking, SOS and pay online","Travel jobs and network"],buttons:[{label:"⬇️ Download APK",url:"{APK}/99yatra.apk",main:1,apk:1}],qr:"{APK}/99yatra.apk"},
+  {show:1,icon:"🏢",title:"99yatra Partner app",sub:"For agencies, hotels, homestays, tour operators, managers and drivers",points:["CRM, bookings, leads and accounts (khata, bills, GST)","Vehicles, stays, tours, photos and catalogue","Staff attendance, salary and jobs & hiring","Plans, KYC verification and online payments"],buttons:[{label:"⬇️ Download Partner APK",url:"{APK}/99yatra-partner.apk",main:1,apk:1},{label:"Open in browser",url:"crm/"}],qr:"{APK}/99yatra-partner.apk"},
+  {show:1,wide:1,accent:1,icon:"📒",title:"Threadline One — most advanced CRM + accounting + field management with GPS tracking",sub:"From our own group · for agencies and businesses that want full control",points:["CRM: leads, customers, follow-ups, quotes and WhatsApp","Accounting: khata, sales and purchase bills, GST, payment reminders","Field management: staff visits, tasks and live GPS tracking","Web, Android app and Chrome extension — one login"],buttons:[{label:"🚀 Try Threadline One",url:"https://crm.threadlineb2b.in/",main:1},{label:"⬇️ Android APK",url:"https://github.com/Dharmeshnilgade/threadline-crm-download/releases/latest/download/threadline-crm.apk",apk:1},{label:"🧩 Chrome extension",url:"https://github.com/dharmesh0909-art/threadline-one-download/raw/main/Threadline-One.zip",apk:1},{label:"📖 How to install the extension",url:"https://github.com/dharmesh0909-art/threadline-one-download"}],note:"The 99yatra Partner app already has bookings, khata and bills for travel. Use Threadline One when you need complete CRM, accounting and field team management."}],
+ steps_title:"How to install (Android)",steps:["Tap Download APK. Open the file when it finishes.","If the phone asks, allow “Install unknown apps” for your browser (one time).","Tap Install, open the app and log in with your phone number."],
+ footer:"iPhone: open 99yatra.in in Safari → Share → “Add to Home Screen”. The apps are made by 99yatra.in; download them only from this page."};
+(function(){
+ const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const APK="https://github.com/"+(window.APK_GITHUB||"Dharmeshnilgade/99yatra-apps")+"/releases/latest/download";
+ const U=u=>{u=String(u||"").replace("{APK}",APK);return /^\s*(javascript|data|vbscript):/i.test(u)?"#":u};
+ const ext=u=>/^https?:/i.test(u)&&!u.startsWith(location.origin);
+ const qr=t=>"https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+encodeURIComponent(t);
+ function draw(P){
+  document.title=P.seo_title||P.title||document.title;const md=document.querySelector('meta[name="description"]');if(md&&P.seo_desc)md.content=P.seo_desc;
+  const cards=(P.cards||[]).filter(c=>+c.show);
+  document.getElementById("pg").innerHTML=`<h1>${E(P.title)}</h1>${P.lead?`<p class="lead">${E(P.lead)}</p>`:""}
+  <div class="grid">${cards.map(c=>`<div class="card"${+c.wide?' style="grid-column:1/-1"':""}${+c.accent?' data-accent="1"':""}><h2>${E(c.icon)} ${E(c.title)}</h2>${c.sub?`<small>${E(c.sub)}</small>`:""}
+   ${(c.points||[]).length?`<ul>${c.points.map(p=>`<li>${E(p)}</li>`).join("")}</ul>`:""}
+   <div class="row">${(c.buttons||[]).map(b=>{const u=U(b.url);return `<a class="btn${+b.main?"":" s"}" href="${E(u)}"${ext(u)&&!+b.apk?' target="_blank" rel="noopener"':""}>${E(b.label)}</a>`}).join("")}${c===cards[0]&&+P.pwa?'<button class="btn s" id="pwa" hidden>📲 Install web app</button>':""}</div>
+   ${c.note?`<p><small>${E(c.note)}</small></p>`:""}${c.qr?`<img class="qr" alt="QR code" src="${E(qr(U(c.qr)))}" onerror="this.remove()">`:""}</div>`).join("")}</div>
+  ${+P.show_steps&&(P.steps||[]).length?`<div class="card" style="margin-top:16px"><h2 style="font-size:18px">${E(P.steps_title||"How to install")}</h2><ol class="steps">${P.steps.map(x=>`<li>${E(x)}</li>`).join("")}</ol>${P.footer?`<small>${E(P.footer)}</small>`:""}</div>`:(P.footer?`<p><small>${E(P.footer)}</small></p>`:"")}`;
+  if(window._pwaEv){const b=document.getElementById("pwa");if(b){b.hidden=false;b.onclick=()=>window._pwaEv.prompt()}}
+ }
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();window._pwaEv=e;const b=document.getElementById("pwa");if(b){b.hidden=false;b.onclick=()=>e.prompt()}});
+ draw(APPS_DEFAULT);
+ fetch("api.php?a=apps_page").then(r=>r.json()).then(d=>{if(d&&d.page)draw(Object.assign({},APPS_DEFAULT,d.page))}).catch(()=>{});
+})();
+</script>
+<script src="assets/ypromo.js?v=1" defer></script>
+<script src="assets/ytr.js?v=1" defer></script>
+</body></html>

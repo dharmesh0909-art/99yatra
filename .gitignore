@@ -1,0 +1,13 @@
+﻿.env
+.env.*
+*.key
+*.pem
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+node_modules/
+vendor/
+uploads/
+.cache/
+logs/

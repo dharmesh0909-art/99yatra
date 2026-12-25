@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>99yatra – Bus seats and packages</title><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1A2550"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/yfx.css?v=46"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="assets/ytheme.css?v=46"><link rel="stylesheet" href="assets/ysite.css?v=46"><script src="assets/ytheme.js?v=46"></script><script src="assets/track.js"></script>
+</head><body>
+<header class="top"><a class="logo" href="./"><b>99यात्रा</b><small>99yatra</small></a>
+<nav><a href="#book" data-hi="बुक करें">Book</a><a href="#agencies" id="navAg" data-hi="एजेंसी">Agencies</a><a href="social.html" target="_blank" rel="noopener" data-hi="सोशल">Social</a><a href="#how" data-hi="कैसे काम करता है">How it works</a><a href="partner.html" data-hi="पार्टनर बनें">Become a partner</a><a href="#trips" id="navTrips" hidden data-hi="मेरी यात्राएँ">My trips</a></nav>
+<div class="acts"><button id="lang" class="ghost">हिन्दी</button><button id="authBtn" class="cta" data-hi="लॉगिन / रजिस्टर">Login / Register</button></div></header>
+<section class="hero"><div class="wrap"><div id="free" class="free" hidden></div><h1 data-hi="शुभ यात्रा, हर बार">Every journey, an auspicious one</h1>
+<p data-hi="भरोसेमंद ड्राइवर, तय किराया, UPI या कैश से भुगतान और लाइव ट्रैकिंग।">Trusted drivers, fixed fares, pay by UPI or cash, and live tracking.</p>
+<div class="search"><div class="chips" id="chips"></div><div class="filt"><label><span>AC</span><select id="fac"><option value="">Any</option><option value="1">AC</option><option value="0">Non-AC</option></select></label><label><span>Seats</span><select id="fse"><option value="0">Any</option><option value="4">4 or more</option><option value="6">6 or more</option><option value="12">12 or more</option></select></label></div><div id="rtBox" class="rtbox"><label><span data-hi="कहाँ से">From</span><input id="sf" autocomplete="off" maxlength="60" placeholder="e.g. Bhopal"></label><label><span data-hi="कहाँ तक">To</span><input id="st" autocomplete="off" maxlength="60" placeholder="e.g. Indore"></label><button type="button" class="btn" id="mapb" data-hi="Google Maps पर दूरी देखें">Check distance on Google Maps</button></div>
+<p class="mut maphint" id="mapmsg" role="status" data-hi="From और To लिखें, Google Maps खुलेगा। जो दूरी दिखे उसे नीचे लिखें।">Type From and To. Google Maps opens and shows the distance. Then type it below.</p>
+<div class="srow">
+<label><span id="qtyLab">Distance (km)</span><input id="qty" type="number" min="1" value="50"></label>
+<label><span data-hi="तारीख">Date</span><input id="dt" type="date"></label>
+<button class="cta big" id="go" data-hi="गाड़ियाँ देखें">Show vehicles</button></div></div></div></section>
+<main class="wrap"><ul class="trust"><li>Full fare breakdown before you book</li><li>4-digit trip PIN</li><li>Live tracking and Share trip</li><li>SOS button</li><li>Free cancellation until the day before</li></ul>
+<section id="book"><h2 data-hi="अभी उपलब्ध गाड़ियाँ">Available vehicles</h2><div class="grid" id="list" aria-busy="true"><div class="card skc"></div><div class="card skc"></div><div class="card skc"></div></div></section>
+<section id="agencies" hidden><h2 data-hi="एजेंसी चुनें">Choose an agency</h2><p class="mut" style="margin-top:-6px" data-hi="किसी भी एजेंसी का पेज खोलें। उसकी सारी गाड़ियाँ, पैकेज और रेट देखें और सीधे बुक करें।">Open an agency’s page to see all its vehicles, packages and prices, and book directly.</p><label style="display:block;max-width:420px;margin-bottom:12px"><span data-hi="खोजें">Search</span><input id="agq" type="search" placeholder="Agency name or city" autocomplete="off" maxlength="40"></label><div class="grid" id="agList"></div></section>
+<section id="pkgs" hidden><h2>Local packages and airport transfer</h2><div class="grid" id="pkgList"></div></section>
+<div id="stick" class="stick" hidden><span data-hi="पक्का किराया, बुकिंग से पहले दिखता है">Fixed fares, shown before you book.</span><a class="cta" href="#book" data-hi="टैक्सी बुक करें">Book a ride</a></div>
+<section id="deps" hidden><h2 data-hi="बस की सीटें">Bus seats</h2><div class="grid" id="depList"></div></section>
+<section id="trips" hidden><h2 data-hi="मेरी यात्राएँ">My trips</h2><div id="tripList"></div></section>
+<section id="seats" hidden><h2 data-hi="मेरी बस सीटें">My bus seats</h2><div id="seatList"></div></section>
+<section id="disp" hidden><h2 data-hi="मेरी शिकायतें">My issues</h2><div id="dispList"></div></section>
+<section id="enq" hidden><h2>Send an enquiry</h2><div class="card"><p class="mut" style="margin-top:0">Tell us your plan and the agency will call you back.</p><div class="form"><label><span>Your name</span><input id="en"></label><label><span>Mobile number</span><input id="ep" inputmode="tel" maxlength="18"></label><label><span>Service</span><select id="es"><option value="taxi">Taxi</option><option value="rent">Rental</option><option value="bus">Bus</option></select></label><label><span>From</span><input id="ef" value="Bhopal"></label><label><span>To</span><input id="et"></label><label><span>Date</span><input id="ed" type="date"></label><label><span>People</span><input id="ex" type="number" min="1"></label><label style="grid-column:1/-1"><span>Notes</span><input id="eo" maxlength="300"></label><input id="ew" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="cta" id="eg">Send enquiry</button></div><p class="err" id="eerr"></p></div></section>
+<section id="how"><h2 data-hi="कैसे काम करता है">How it works</h2><ol class="steps">
+<li><b data-hi="गाड़ी चुनें">Choose a vehicle</b><span data-hi="टैक्सी या किराये की कार और बाइक में से चुनें।">Taxi, or a rental car or bike.</span></li>
+<li><b data-hi="अनुरोध भेजें">Send your request</b><span data-hi="तारीख और रूट बताइए, किराया पहले ही दिखता है।">Pick date and route. The fare is shown up front.</span></li>
+<li><b data-hi="मालिक की पुष्टि">Owner confirms</b><span data-hi="एजेंसी आपकी बुकिंग पक्की करती है।">The agency confirms your booking.</span></li>
+<li><b data-hi="भुगतान और सफ़र">Pay and ride</b><span data-hi="UPI या कैश से भुगतान करें और गाड़ी को लाइव ट्रैक करें।">Pay by UPI or cash and track the vehicle live.</span></li></ol></section>
+<section><h2 data-hi="99यात्रा क्यों">Why 99yatra</h2><ul class="why">
+<li data-hi="वेरिफ़ाइड टैग तभी मिलता है जब हमारी टीम ड्राइवर के पुलिस वेरिफ़िकेशन और लाइसेंस की जाँच कर ले">Drivers get the Verified tag only after our team checks their police verification and licence</li>
+<li data-hi="तय किराया, कोई छिपा शुल्क नहीं">Fixed fares with no hidden charges</li>
+<li data-hi="UPI या कैश, आपकी मर्ज़ी">UPI or cash, your choice</li>
+<li data-hi="सफ़र के दौरान लाइव लोकेशन">Live location during your trip</li>
+<li data-hi="SOS बटन और 24x7 सहायता">SOS button and round-the-clock help</li></ul></section></main>
+<footer><div class="wrap">© 99yatra · <a href="partner.html" style="color:#F5B731">Become a partner</a> · <a href="policies.html" style="color:#F5B731">Fares, cancellation and safety</a> · <a href="privacy.html" style="color:#F5B731">Privacy</a> · <span data-hi="सहायता: अपना नंबर यहाँ लिखें">Support: add your number here</span></div></footer>
+<dialog id="authDlg"><div class="tabs"><button id="tLogin" class="on" data-hi="लॉगिन">Login</button><button id="tReg" data-hi="रजिस्टर">Register</button></div>
+<label id="nmBox" hidden><span data-hi="नाम">Name</span><input id="an" autocomplete="name"></label>
+<label><span data-hi="मोबाइल नंबर">Mobile number</span><input id="ap" inputmode="tel" maxlength="18" autocomplete="tel"></label>
+<label><span data-hi="पासवर्ड">Password</span><input id="aw" type="password" autocomplete="current-password"></label><label class="chk"><input type="checkbox" id="showpw"><span>Show password</span></label>
+<div id="otpBox" hidden><label><span>WhatsApp code</span><input id="ao" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button type="button" class="ghost" id="aos">Send code on WhatsApp</button></div><p id="forgot" hidden style="margin:6px 0"><a href="#" id="fg">Forgot password?</a></p><p class="err" id="aerr"></p><div class="row"><button class="ghost" onclick="authDlg.close()" data-hi="बंद करें">Close</button><button class="cta" id="aok" data-hi="लॉगिन करें">Log in</button></div></dialog>
+<dialog id="bkDlg"></dialog><div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/cards.js"></script><script src="assets/site.js"></script><script src="assets/bug.js"></script><script src="assets/yfx.js"></script>
+</body></html>

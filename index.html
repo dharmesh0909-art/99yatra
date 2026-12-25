@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script>/* old links (agency pages, my trips) keep working */(function(){var q=new URLSearchParams(location.search);if(q.get("a")||location.hash==="#trips")location.replace("cabs.html"+location.search+location.hash)})();</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>99yatra.in — Made for global travel: tours, stays, cabs & visa help</title>
+  <link rel="canonical" href="https://99yatra.in/" id="canon">
+  <link rel="alternate" hreflang="en" href="https://99yatra.in/">
+  <link rel="alternate" hreflang="hi" href="https://99yatra.in/?lang=hi">
+  <link rel="alternate" hreflang="es" href="https://99yatra.in/?lang=es">
+  <link rel="alternate" hreflang="fr" href="https://99yatra.in/?lang=fr">
+  <link rel="alternate" hreflang="ar" href="https://99yatra.in/?lang=ar">
+  <link rel="alternate" hreflang="zh" href="https://99yatra.in/?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://99yatra.in/?lang=ja">
+  <link rel="alternate" hreflang="de" href="https://99yatra.in/?lang=de">
+  <link rel="alternate" hreflang="pt" href="https://99yatra.in/?lang=pt">
+  <link rel="alternate" hreflang="ru" href="https://99yatra.in/?lang=ru">
+  <link rel="alternate" hreflang="bn" href="https://99yatra.in/?lang=bn">
+  <link rel="alternate" hreflang="ur" href="https://99yatra.in/?lang=ur">
+  <link rel="alternate" hreflang="id" href="https://99yatra.in/?lang=id">
+  <link rel="alternate" hreflang="mr" href="https://99yatra.in/?lang=mr">
+  <link rel="alternate" hreflang="te" href="https://99yatra.in/?lang=te">
+  <link rel="alternate" hreflang="tr" href="https://99yatra.in/?lang=tr">
+  <link rel="alternate" hreflang="ta" href="https://99yatra.in/?lang=ta">
+  <link rel="alternate" hreflang="vi" href="https://99yatra.in/?lang=vi">
+  <link rel="alternate" hreflang="ko" href="https://99yatra.in/?lang=ko">
+  <link rel="alternate" hreflang="it" href="https://99yatra.in/?lang=it">
+  <link rel="alternate" hreflang="x-default" href="https://99yatra.in/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://99yatra.in/#org","name":"99yatra.in","alternateName":["99yatra","99यात्रा","99 Yatra"],"url":"https://99yatra.in/","logo":"https://99yatra.in/assets/logo-99yatra.png","description":"Global direct travel marketplace connecting travellers with verified local travel agencies, hotels, hostels, homestays, cab operators, restaurants, tour operators and visa consultants.","areaServed":"Worldwide","knowsLanguage":["en","hi","es","fr","ar","zh","ja","de","pt","ru","bn","ur","id","mr","te","tr","ta","vi","ko","it"],"contactPoint":{"@type":"ContactPoint","telephone":"+91-98266-60155","contactType":"customer support","availableLanguage":["English","Hindi"]}},
+{"@type":"WebSite","@id":"https://99yatra.in/#site","url":"https://99yatra.in/","name":"99yatra.in","publisher":{"@id":"https://99yatra.in/#org"},"inLanguage":["en","hi","es","fr","ar","zh","ja","de","pt","ru","bn","ur","id","mr","te","tr","ta","vi","ko","it"]},
+{"@type":"TravelAgency","@id":"https://99yatra.in/#market","name":"99yatra.in travel marketplace","url":"https://99yatra.in/","areaServed":"Worldwide","priceRange":"$-$$$","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Tour packages"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hotels, hostels and homestays"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Cabs, buses and self-drive rentals"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Visa and passport help"}}]}
+]}</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="99yatra.in — Made for global travel">
+  <meta property="og:description" content="Book tours, stays, cabs, restaurants and visa help directly with verified local partners. Made for global travel. 20 languages, your currency, no middleman markup."><meta property="og:image" content="https://99yatra.in/assets/og-default.png">
+  <meta name="description" content="99yatra.in is a global direct travel marketplace: book tours, hotels, backpacker hostels, homestays, cabs, bikes, restaurants and visa help straight from verified local partners. Made for global travel — 20 languages, your currency, no middleman markup.">
+  <meta name="theme-color" content="#090F24">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070C1E;
+      --bg2: #0D1530;
+      --card: #121B3A;
+      --card2: #172349;
+      --ink: #F4F7FF;
+      --mut: #99A7CE;
+      --line: rgba(255, 255, 255, 0.11);
+      --gold: #F5B731;
+      --gold2: #FFCE5C;
+      --gold-ink: #111936;
+      --indigo: #3B5BDB;
+      --ok: #22C55E;
+      --bad: #EF4444;
+      --warn: #F59E0B;
+      --glass: rgba(13, 21, 48, 0.78);
+      --sh: 0 18px 45px -18px rgba(0, 0, 0, 0.75);
+      --r: 18px;
+      --ease: cubic-bezier(.22, .8, .24, 1);
+    }
+    html[data-theme="light"] {
+      --bg: #F5F7FC;
+      --bg2: #FFFFFF;
+      --card: #FFFFFF;
+      --card2: #F0F4FF;
+      --ink: #0F172A;
+      --mut: #5B6787;
+      --line: rgba(15, 23, 42, 0.11);
+      --glass: rgba(255, 255, 255, 0.88);
+      --sh: 0 14px 36px -18px rgba(15, 23, 42, 0.2);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      font: 15px/1.6 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background .3s var(--ease), color .3s var(--ease);
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 18px; }
+    [hidden] { display: none !important; }
+
+    /* Translation wave animation */
+    body.lang-wave { animation: lwave .35s ease; }
+    @keyframes lwave { 0% { opacity: .65; filter: blur(1px); } 100% { opacity: 1; filter: none; } }
+
+    /* Top Announcement Banner */
+    .ann-bar {
+      background: linear-gradient(90deg, #1E293B, #1A2550, #1E293B);
+      color: #FFF6DC;
+      border-bottom: 1px solid rgba(245, 183, 49, 0.45);
+      padding: 8px 40px 8px 16px;
+      text-align: center;
+      font-size: 13.5px;
+      position: relative;
+      z-index: 60;
+    }
+    .ann-bar b { color: var(--gold); }
+    .ann-bar button {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: 0; color: #fff; font-size: 18px; cursor: pointer;
+    }
+
+    /* Sticky Glass Header with Shimmer Hairline */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar::after {
+      content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 180px;
+      background: linear-gradient(90deg, transparent, #fff 45%, var(--gold) 65%, transparent);
+      animation: runline 6s linear infinite; pointer-events: none;
+    }
+    @keyframes runline { 0% { left: -180px; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+    .nav-in {
+      display: flex; align-items: center; gap: 14px; padding: 10px 0; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; flex: none;
+    }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, #1A2550, #0A1026);
+      border: 1.5px solid rgba(245, 183, 49, 0.65);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 22px -6px rgba(245, 183, 49, 0.45);
+    }
+    .brand-txt b {
+      display: block; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
+      background: linear-gradient(90deg, var(--ink), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-txt small {
+      display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--mut); text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px; margin: 0 auto; overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links button {
+      background: none; border: 1px solid transparent; color: var(--mut);
+      padding: 8px 10px; border-radius: 11px; font-weight: 600; font-size: 13px;
+      cursor: pointer; white-space: nowrap; transition: .2s;
+    }
+    .nav-links button:hover { color: var(--ink); background: var(--card2); }
+    .nav-links button.on {
+      color: var(--gold-ink); background: var(--gold); border-color: var(--gold); font-weight: 700;
+    }
+    .nav-utils {
+      display: flex; align-items: center; gap: 8px; flex: none;
+    }
+    .sel-pill {
+      background: var(--card); border: 1px solid var(--line); color: var(--ink);
+      border-radius: 10px; padding: 7px 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--card); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 16px;
+    }
+
+    /* Buttons with Shimmer */
+    .btn {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+      gap: 7px; padding: 10px 18px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--card2); color: var(--ink); font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: transform .18s var(--ease), box-shadow .18s, border-color .18s;
+      white-space: nowrap;
+    }
+    .btn::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -75%; width: 45%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent);
+      transform: skewX(-20deg); transition: left .65s var(--ease); pointer-events: none;
+    }
+    .btn:hover::after { left: 135%; }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(245, 183, 49, .55); }
+    .btn.pri {
+      background: linear-gradient(135deg, var(--gold), #E6A015);
+      color: var(--gold-ink); border-color: var(--gold);
+      box-shadow: 0 10px 24px -10px rgba(245, 183, 49, 0.7);
+    }
+    .btn.sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+    .btn.block { width: 100%; }
+    .btn.danger { background: rgba(239, 68, 68, .15); border-color: rgba(239, 68, 68, .5); color: #FCA5A5; }
+    html[data-theme="light"] .btn.danger { color: #B91C1C; }
+
+    /* Cinematic Hero */
+    .hero {
+      position: relative; overflow: hidden; padding: 54px 0 94px;
+      background:
+        radial-gradient(680px 360px at var(--mx, 80%) var(--my, 20%), rgba(245, 183, 49, 0.2), transparent 62%),
+        radial-gradient(500px 400px at 15% 85%, rgba(59, 91, 219, 0.25), transparent 60%),
+        linear-gradient(145deg, #070C1E 0%, #10193C 55%, #1A2550 100%);
+      color: #fff;
+    }
+    .hero-svg {
+      position: absolute; inset: 0; pointer-events: none; opacity: .7;
+    }
+    .hero-svg path.route-main {
+      fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-dasharray: 1800; stroke-dashoffset: 1800;
+      animation: drawpath 3s var(--ease) forwards; filter: drop-shadow(0 0 8px rgba(245, 183, 49, .7));
+    }
+    .hero-svg path.route-dash {
+      fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1.4; stroke-dasharray: 8 12;
+      animation: dashflow 3s linear infinite;
+    }
+    @keyframes drawpath { to { stroke-dashoffset: 0; } }
+    @keyframes dashflow { to { stroke-dashoffset: -40; } }
+    .bokeh span {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+      opacity: .35; animation: floatdot 6s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes floatdot { 0%, 100% { transform: translateY(0) scale(1); opacity: .2; } 50% { transform: translateY(-18px) scale(1.5); opacity: .75; } }
+    .hero-grid {
+      position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
+      background: rgba(245, 183, 49, 0.14); border: 1px solid rgba(245, 183, 49, 0.45);
+      color: var(--gold2); font-size: 12.5px; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; margin: 0 0 14px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p.lead { color: #CBD5F5; font-size: 16.5px; max-width: 600px; margin: 0 0 22px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px; padding: 16px; backdrop-filter: blur(12px);
+    }
+    .hero-stats b { display: block; font-size: 24px; color: var(--gold); }
+    .hero-stats small { color: #B6C3E8; font-size: 12px; }
+    .hero-mosaic {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .hero-mosaic img {
+      width: 100%; height: 148px; object-fit: cover; border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16); cursor: zoom-in;
+      transition: transform .35s var(--ease);
+    }
+    .hero-mosaic img:first-child { grid-column: 1 / -1; height: 175px; }
+    .hero-mosaic img:hover { transform: scale(1.03); border-color: var(--gold); }
+
+    /* Elevated Search Dock */
+    .dock-wrap { position: relative; z-index: 10; margin-top: -54px; margin-bottom: 28px; }
+    .dock {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: 16px 20px 20px; box-shadow: var(--sh);
+    }
+    .dock-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; scrollbar-width: none; }
+    .dock-tabs::-webkit-scrollbar { display: none; }
+    .dock-tabs button {
+      background: none; border: 1px solid var(--line); color: var(--mut); padding: 8px 14px;
+      border-radius: 99px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
+    }
+    .dock-tabs button.on { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+    .dock-form {
+      display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 1fr auto; gap: 10px; align-items: end;
+    }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 11px;
+      padding: 10px 12px; color: var(--ink); font-size: 14px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+
+    /* Category Pills (12 Categories) */
+    .sec { padding: 28px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sec-head h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); }
+    .sec-head p { margin: 4px 0 0; color: var(--mut); font-size: 14.5px; }
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 22px;
+    }
+    .cat-pill {
+      background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 12px 10px;
+      text-align: center; cursor: pointer; transition: .22s var(--ease); display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .cat-pill span.ic { font-size: 24px; }
+    .cat-pill b { font-size: 12.5px; line-height: 1.25; }
+    .cat-pill small { font-size: 11px; color: var(--mut); }
+    .cat-pill:hover, .cat-pill.on {
+      border-color: var(--gold); background: linear-gradient(145deg, rgba(245, 183, 49, 0.16), var(--card2));
+      transform: translateY(-2px);
+    }
+
+    /* Cards & Grids */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+      overflow: hidden; box-shadow: var(--sh); display: flex; flex-direction: column;
+      transition: transform .25s var(--ease), border-color .25s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(245, 183, 49, 0.55); }
+    .card-img-wrap { position: relative; aspect-ratio: 16 / 10; background: #1A2550; overflow: hidden; }
+    .card-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; cursor: zoom-in;
+      transition: transform .5s var(--ease);
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.06); }
+    .tag-tl {
+      position: absolute; top: 10px; left: 10px; background: rgba(9, 15, 36, 0.82);
+      color: var(--gold2); border: 1px solid rgba(245, 183, 49, .5); backdrop-filter: blur(8px);
+      padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700;
+    }
+    .heart-btn {
+      position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .25); background: rgba(9, 15, 36, 0.72);
+      color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 15px;
+    }
+    .heart-btn.on { color: #FF4D6D; background: #fff; }
+    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-top h3 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16.5px; font-weight: 700; }
+    .rating { color: var(--gold); font-weight: 700; font-size: 13px; white-space: nowrap; }
+    .vbadge {
+      display: inline-flex; align-items: center; gap: 3px; background: rgba(34, 197, 94, 0.16);
+      color: #4ADE80; border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 99px;
+      padding: 1px 8px; font-size: 11px; font-weight: 700;
+    }
+    html[data-theme="light"] .vbadge { color: #15803D; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { background: var(--card2); border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; font-size: 11.5px; color: var(--mut); }
+    .card-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .price-b b { font-size: 20px; color: var(--ink); }
+    .price-b small { color: var(--mut); font-size: 12px; }
+
+    /* Translator Studio */
+    .tr-box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--sh);
+    }
+    .tr-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
+    .tr-pane { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .tr-pane textarea {
+      width: 100%; min-height: 120px; background: transparent; border: 0; resize: vertical;
+      outline: none; font-size: 16px; color: var(--ink); margin-top: 8px;
+    }
+    .tr-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .phrase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 14px; }
+    .phrase-card {
+      background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+      cursor: pointer; transition: .2s;
+    }
+    .phrase-card:hover { border-color: var(--gold); }
+    .phrase-card b { display: block; font-size: 14px; }
+    .phrase-card small { color: var(--mut); font-size: 12px; }
+
+    /* Portals (Agency, Admin, Login) */
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      padding: 20px; box-shadow: var(--sh); margin-bottom: 18px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+    }
+    .kpi small { color: var(--mut); font-size: 12.5px; font-weight: 600; display: block; }
+    .kpi b { font-size: 26px; color: var(--gold); display: block; margin-top: 4px; }
+    .tbl-wrap { overflow-x: auto; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.tbl th, table.tbl td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    table.tbl th { color: var(--mut); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; background: var(--bg2); }
+    .st-pill { padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; display: inline-block; }
+    .st-ok { background: rgba(34, 197, 94, .18); color: #4ADE80; }
+    .st-wait { background: rgba(245, 183, 49, .2); color: var(--gold2); }
+    .st-bad { background: rgba(239, 68, 68, .2); color: #FCA5A5; }
+    html[data-theme="light"] .st-ok { color: #15803D; }
+    html[data-theme="light"] .st-wait { color: #B45309; }
+    html[data-theme="light"] .st-bad { color: #B91C1C; }
+
+    /* 7 Role Login Grid */
+    .login-shell { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; align-items: start; }
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-top: 14px; }
+    .role-card {
+      background: var(--bg2); border: 1.5px solid var(--line); border-radius: 14px; padding: 13px;
+      cursor: pointer; transition: .2s; text-align: left;
+    }
+    .role-card:hover, .role-card.on { border-color: var(--gold); background: rgba(245, 183, 49, 0.12); }
+    .role-card .ric { font-size: 24px; display: block; margin-bottom: 5px; }
+    .role-card b { display: block; font-size: 13.5px; }
+    .role-card small { color: var(--mut); font-size: 11.5px; line-height: 1.3; display: block; margin-top: 2px; }
+
+    /* Modals & Lightbox */
+    dialog.modal {
+      border: 1px solid var(--line); border-radius: 22px; background: var(--card); color: var(--ink);
+      width: min(640px, 95vw); max-height: 92vh; padding: 0; overflow: hidden; box-shadow: 0 28px 80px rgba(0, 0, 0, .75);
+    }
+    dialog.modal::backdrop { background: rgba(4, 8, 22, 0.78); backdrop-filter: blur(6px); }
+    .m-head { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line); }
+    .m-head h3 { margin: 0; font-size: 20px; }
+    .m-body { padding: 18px 20px; overflow-y: auto; max-height: 70vh; }
+    .m-foot { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 10px; justify-content: flex-end; background: var(--bg2); }
+    .xbtn { background: none; border: 0; color: var(--mut); font-size: 24px; cursor: pointer; }
+    .bill-box { background: var(--bg2); border: 1px dashed var(--gold); border-radius: 14px; padding: 14px; margin-top: 14px; }
+    .bill-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 14px; }
+    .bill-tot { display: flex; justify-content: space-between; font-size: 19px; font-weight: 800; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; color: var(--gold); }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 200; background: rgba(4, 8, 22, .92);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    #lightbox img { max-width: 92vw; max-height: 80vh; border-radius: 16px; border: 2px solid rgba(245, 183, 49, .5); }
+    #lightbox p { color: #E2E8F0; margin-top: 12px; font-weight: 600; }
+    #lightbox button { position: absolute; top: 18px; right: 22px; background: var(--gold); color: var(--gold-ink); border: 0; width: 42px; height: 42px; border-radius: 50%; font-size: 22px; font-weight: 800; cursor: pointer; }
+
+    /* Concierge Chat Widget */
+    .chat-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 60px; height: 60px;
+      border-radius: 50%; border: 2px solid var(--gold); background: linear-gradient(135deg, #1A2550, #090F24);
+      color: #fff; font-size: 26px; cursor: pointer; box-shadow: 0 14px 32px rgba(0, 0, 0, .55);
+    }
+    .chat-win {
+      position: fixed; right: 20px; bottom: 90px; z-index: 95; width: min(370px, 92vw); height: 490px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
+    }
+    .chat-hd { background: linear-gradient(135deg, #111A3B, #1A2550); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--gold); }
+    .chat-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--bg2); }
+    .cm { max-width: 85%; padding: 9px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; }
+    .cm.bot { background: var(--card); border: 1px solid var(--line); align-self: flex-start; }
+    .cm.usr { background: var(--gold); color: var(--gold-ink); font-weight: 600; align-self: flex-end; }
+    .chat-in { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line); background: var(--card); }
+    .chat-in input { flex: 1; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; color: var(--ink); }
+
+    /* Toast & Footer */
+    #toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 220;
+      background: var(--gold); color: var(--gold-ink); font-weight: 700; padding: 10px 20px;
+      border-radius: 99px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); display: none;
+    }
+    footer.ft {
+      margin-top: 46px; border-top: 1px solid var(--line); background: var(--bg2); padding: 34px 0 70px;
+    }
+    .ft-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 22px; }
+    .ft-grid h4 { margin: 0 0 10px; color: var(--gold); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+    .ft-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 13.5px; color: var(--mut); }
+    .ft-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--mut); }
+
+    @media (min-width: 761px) { .nav-in { flex-wrap: nowrap; } .nav-links { flex: 1 1 0; min-width: 0; margin: 0 6px; } }
+    .nav-links a.navlink { color: var(--mut); padding: 8px 12px; border-radius: 11px; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+    .nav-links a.navlink:hover { color: var(--ink); background: var(--card2); }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .tile { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; color: var(--ink); transition: .22s var(--ease); }
+    .tile:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .tile .ti { font-size: 28px; } .tile b { display: block; font-size: 16px; margin: 6px 0 4px; } .tile small { color: var(--mut); font-size: 13px; }
+    .pin-code { position: absolute; bottom: 8px; right: 8px; background: rgba(9,15,36,.85); color: var(--gold2); font: 700 11px monospace; padding: 2px 7px; border-radius: 6px; }
+    .mtabs { display: none; }
+    @media (max-width: 760px) {
+      .mtabs { display: grid; grid-template-columns: repeat(6, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+      .mtabs button, .mtabs a { background: none; border: 0; color: var(--mut); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; justify-content: center; cursor: pointer; }
+      .mtabs .on { color: var(--gold); } .mtabs span { font-size: 19px; }
+      .chat-fab { bottom: 82px; } .chat-win { bottom: 150px; } footer.ft { padding-bottom: 110px; }
+      .nav-links { order: 3; width: 100%; margin: 0; }
+      .nav-utils { width: 100%; } .nav-utils .sel-pill { flex: 1; min-width: 0; }
+    }
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .login-shell, .ft-grid { grid-template-columns: 1fr; }
+      .dock-form { grid-template-columns: 1fr 1fr; }
+      .dock-form .btn { grid-column: 1 / -1; }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .tr-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .dock-form { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr 1fr 1fr; padding: 12px; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/ysite.css?v=46"><script src="assets/ytheme.js?v=46"></script>
+<style id="dialog-center-fix">dialog.sheet,dialog.modal,#sheet,#modal{position:fixed!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px!important;border:0!important;border-radius:0!important;background:rgba(0,0,0,0.62)!important;box-shadow:none!important;transform:none!important;animation:none!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;z-index:99999!important;}dialog.sheet[open],dialog.modal[open],#sheet[open],#modal[open]{display:flex!important;}dialog.sheet:not([open]),dialog.modal:not([open]),#sheet:not([open]),#modal:not([open]){display:none!important;}dialog.sheet::backdrop,dialog.modal::backdrop,#sheet::backdrop,#modal::backdrop{background:transparent!important;}#sheet .in,#modal .in{width:min(540px,100%)!important;max-height:86dvh!important;background:var(--card,#141b33)!important;color:var(--ink,#fff)!important;border-radius:20px!important;border:1px solid var(--line,#2c3555)!important;box-shadow:0 16px 48px rgba(0,0,0,0.55)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}#sheet .body,#modal .body{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;flex:1 1 auto!important;}</style>
+</head>
+<body>
+
+  <!-- Dynamic Announcement Bar (Editable from Super Admin) -->
+  <div id="annBar" class="ann-bar">
+    <span id="annText">✨ <b>99yatra.in:</b> 0% platform commission for travel agencies, hotels &amp; hostels — always.</span>
+    <button aria-label="Close" onclick="document.getElementById('annBar').hidden=true">×</button>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="topbar">
+    <div class="wrap nav-in">
+      <a href="#home" class="brand" onclick="nav('home');return false;">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B731" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="rgba(245,183,49,0.28)"></polygon>
+          </svg>
+        </div>
+        <div class="brand-txt">
+          <b>99yatra.in</b>
+          <small data-i18n="brandSub">TRAVEL · HOTELS · HOSTELS</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="topNav">
+        <button data-v="home" class="on" onclick="nav('home')" data-i18n="navHome">Explore</button>
+        <button data-v="fleet" onclick="nav('fleet')" data-i18n="navFleet">Cabs &amp; Fleet</button>
+        <button data-v="stays" onclick="nav('stays')" data-i18n="navStays">Hotels &amp; Hostels</button>
+        <button data-v="tours" onclick="nav('tours')" data-i18n="navTours">Tour Packages</button>
+        <button data-v="planner" onclick="nav('planner')">🗺️ <span data-i18n="navPlanner">Trip Planner</span></button>
+        <button data-v="visa" onclick="nav('visa')">🛂 Visa</button>
+        <button data-v="more" onclick="openMore()">☰ More</button>
+      </nav>
+
+      <div class="nav-utils">
+        <select id="langSel" class="sel-pill" aria-label="Language" title="20 World Languages">
+          <option value="en">🇬🇧 English</option>
+          <option value="hi">🇮🇳 हिन्दी</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="ru">🇷🇺 Русский</option>
+        <option value="bn">🇧🇩 বাংলা</option><option value="ur">🇵🇰 اردو</option><option value="id">🇮🇩 Bahasa Indonesia</option><option value="mr">🇮🇳 मराठी</option><option value="te">🇮🇳 తెలుగు</option><option value="tr">🇹🇷 Türkçe</option><option value="ta">🇮🇳 தமிழ்</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="ko">🇰🇷 한국어</option><option value="it">🇮🇹 Italiano</option></select>
+        <select id="curSel" class="sel-pill" aria-label="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="AED">د.إ AED</option>
+        </select>
+        <button id="themeBtn" class="icon-btn" title="Toggle Dark/Light Theme">☀️</button>
+        <button class="btn sm" onclick="nav('cart')" title="Trip cart" aria-label="Trip cart">🧳<span id="cartN"></span></button>
+        <button id="bellBtn" class="btn sm" hidden onclick="openBell()" aria-label="Alerts">🔔</button>
+        <button id="userBtn" class="btn pri sm" onclick="nav(S.me ? 'account' : 'login')">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Application Container -->
+  <main id="app"></main>
+
+  <!-- Footer -->
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft-grid">
+        <div>
+          <a href="#home" class="brand" onclick="nav('home');return false;" style="margin-bottom:10px">
+            <div class="brand-mark">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5B731" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="rgba(245,183,49,0.28)"/></svg>
+            </div>
+            <div class="brand-txt"><b>99yatra.in</b><small>GLOBAL TRAVEL &amp; HOSPITALITY</small></div>
+          </a>
+          <p style="color:var(--mut);font-size:13.5px;margin:8px 0 0" data-i18n="ftDesc">Direct marketplace connecting global travellers with verified local travel agencies, hotels, backpacker hostels, villas, and tour operators. 0% hidden middleman markup.</p>
+        </div>
+        <div>
+          <h4 data-i18n="ftCat">Categories</h4>
+          <ul>
+            <li><a href="#" onclick="openCat('cabs');return false;">Cabs &amp; Intercity</a></li>
+            <li><a href="#" onclick="openCat('hotels');return false;">Luxury Hotels</a></li>
+            <li><a href="#" onclick="openCat('hostels');return false;">Backpacker Hostels</a></li>
+            <li><a href="#" onclick="openCat('tours');return false;">Curated Tour Packages</a></li>
+            <li><a href="#" onclick="openCat('villas');return false;">Villas &amp; Homestays</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="ftPortals">Portals &amp; Tools</h4>
+          <ul>
+            <li><a href="partner.html">Register agency / fleet</a></li>
+            <li><a href="host.html">Register hotel / hostel / homestay</a></li>
+            <li><a href="crm/">Partner CRM &amp; accounting</a></li>
+            <li><a href="https://crm.threadlineb2b.in/" target="_blank" rel="noopener">Threadline One — CRM + accounting + GPS field management</a></li>
+            <li><a href="app.html">📲 Customer app &amp; Partner app (APK)</a></li>
+            <li><a href="terms.html">Terms, disclaimer &amp; rules</a></li>
+            <li><a href="social.html">Travel feed, reels &amp; chat</a></li>
+            <li><a href="#" onclick="nav('translator');return false;">20-Language Live Translator</a></li>
+            <li><a href="#" onclick="nav('login');return false;">Login</a></li>
+            <li><a href="guidelines.html">Trust &amp; safety</a> · <a href="policies.html">Policies</a> · <a href="privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="ftSafety">24x7 Safety &amp; Support</h4>
+          <ul>
+            <li>Emergency Police / Ambulance: <a href="tel:112"><b>112</b></a></li>
+            <li>Women Safety Helpline: <a href="tel:1091"><b>1091</b></a></li>
+            <li>Support Desk: <a href="tel:+919826660155">+91 98266 60155</a></li>
+            <li>Portal: <b>https://99yatra.in</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span>© 2026 <b>99yatra.in</b>. All rights reserved. Direct bookings with verified agencies &amp; hosts.</span>
+        <span>Built for Travel, Hotel, Hostel &amp; Fleet Industry · 10 Global Languages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Universal Modal Dialog -->
+  <dialog id="modal" class="modal"></dialog>
+
+  <!-- Photo Lightbox -->
+  <div id="lightbox" hidden onclick="if(event.target===this)closeLightbox()">
+    <button onclick="closeLightbox()" aria-label="Close">×</button>
+    <img id="lbImg" src="" alt="Preview">
+    <p id="lbCap"></p>
+  </div>
+
+  <!-- 99yatra.in Concierge Chat -->
+  <button class="chat-fab" id="chatFab" title="99yatra.in Concierge">💬</button>
+  <div class="chat-win" id="chatWin" hidden>
+    <div class="chat-hd">
+      <span style="font-size:22px">🧭</span>
+      <div style="flex:1">
+        <b style="display:block;font-size:14.5px">99yatra.in Concierge</b>
+        <small style="opacity:.8;font-size:11.5px">Instant Cabs, Hotels, Hostels &amp; Tours</small>
+      </div>
+      <button onclick="document.getElementById('chatWin').hidden=true" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button>
+    </div>
+    <div class="chat-log" id="chatLog"></div>
+    <form class="chat-in" id="chatForm">
+      <input id="chatInp" placeholder="Ask: cab Ujjain, hostel, villa, tour…" autocomplete="off" aria-label="Ask the concierge">
+      <button class="btn pri sm" type="submit">➤</button>
+    </form>
+  </div>
+
+  <!-- Mobile bottom tabs -->
+  <nav class="mtabs" aria-label="Quick">
+    <button class="mtab" data-v="home" onclick="nav('home')"><span>🧭</span>Explore</button>
+    <button class="mtab" data-v="fleet" onclick="nav('fleet')"><span>🚖</span>Fleet</button>
+    <button class="mtab" data-v="stays" onclick="nav('stays')"><span>🏨</span>Stays</button>
+    <button class="mtab" data-v="tours" onclick="nav('tours')"><span>🧳</span>Tours</button>
+    <button class="mtab" data-v="planner" onclick="nav('planner')"><span>🗺️</span>Plan</button>
+    <button class="mtab" data-v="login" onclick="nav(S.me ? 'account' : 'login')"><span>👤</span>Me</button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+<script src="assets/ycountries.js?v=46"></script><script src="assets/home.js?v=46"></script>
+<script src="assets/track.js" defer></script>
+<script src="assets/ypromo.js?v=46" defer></script>
+</body>
+</html>

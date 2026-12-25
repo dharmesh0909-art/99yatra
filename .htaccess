@@ -1,0 +1,34 @@
+# 99yatra — clean URLs for search engines, plus compression and caching
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+RewriteRule ^robots\.txt$ robots.php [L,QSA]
+RewriteRule ^llms\.txt$ llms.php [L,QSA]
+RewriteRule ^stay/([0-9]+)(-[a-z0-9-]*)?/?$ stay.php?id=$1 [L,QSA]
+RewriteRule ^tour/([0-9]+)(-[a-z0-9-]*)?/?$ tour.php?id=$1 [L,QSA]
+RewriteRule ^agency/([a-z0-9-]+)/?$ agency.php?a=$1 [L,QSA]
+RewriteRule ^city/([a-z0-9-]+)/?$ city.php?c=$1 [L,QSA]
+RewriteRule ^explore/?$ explore.php [L,QSA]
+RewriteRule ^cab/([a-z0-9-]+)-to-([a-z0-9-]+)/?$ route.php?f=$1&t=$2 [L,QSA]
+RewriteRule ^job/([0-9]+)(-[a-z0-9-]*)?/?$ job.php?id=$1 [L,QSA]
+RewriteRule ^news/?$ news.php [L,QSA]
+RewriteRule ^travel/?$ country.php [L,QSA]
+RewriteRule ^travel/([a-z0-9-]+)/?$ country.php?c=$1 [L,QSA]
+RewriteRule ^news/([a-z0-9-]+)/?$ news.php?n=$1 [L,QSA]
+</IfModule>
+<FilesMatch "^(config\.php|config\.sample\.php|README\.md|.*\.log)$">
+  <IfModule mod_authz_core.c>Require all denied</IfModule>
+  <IfModule !mod_authz_core.c>Deny from all</IfModule>
+</FilesMatch>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+</IfModule>

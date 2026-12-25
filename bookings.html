@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My bookings – cabs, stays, tours | 99yatra</title>
+<meta name="description" content="All your 99yatra bookings in one place: cab trips, shared seats, stays and tour packages.">
+<meta name="theme-color" content="#1A2550"><link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/yfx.css?v=46"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="assets/ytheme.css?v=46"><link rel="stylesheet" href="assets/ysite.css?v=46"><script src="assets/ytheme.js?v=46"></script>
+<meta name="robots" content="noindex">
+<script src="assets/track.js"></script>
+<style id="dialog-center-fix">dialog.sheet,dialog.modal,#sheet,#modal{position:fixed!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px!important;border:0!important;border-radius:0!important;background:rgba(0,0,0,0.62)!important;box-shadow:none!important;transform:none!important;animation:none!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;z-index:99999!important;}dialog.sheet[open],dialog.modal[open],#sheet[open],#modal[open]{display:flex!important;}dialog.sheet:not([open]),dialog.modal:not([open]),#sheet:not([open]),#modal:not([open]){display:none!important;}dialog.sheet::backdrop,dialog.modal::backdrop,#sheet::backdrop,#modal::backdrop{background:transparent!important;}#sheet .in,#modal .in{width:min(540px,100%)!important;max-height:86dvh!important;background:var(--card,#141b33)!important;color:var(--ink,#fff)!important;border-radius:20px!important;border:1px solid var(--line,#2c3555)!important;box-shadow:0 16px 48px rgba(0,0,0,0.55)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}#sheet .body,#modal .body{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;flex:1 1 auto!important;}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="./"><b>99यात्रा</b><small>My bookings</small></a>
+<nav class="nav" aria-label="Main"><a href="cabs.html">🚖 Cabs</a><a href="stays.html">🏨 Stays</a><a href="tours.html">🧳 Tours</a><a href="events.html">📅 Events</a><a href="social.html">💬 Social</a><a href="bookings.html" aria-current="page">🧾 My bookings</a></nav>
+<div class="acts"><button id="out" class="chipbtn" hidden>Log out</button></div></header>
+<section class="hero"><div class="wrap"><h1>My bookings</h1><p>Your cab trips, shared seats, stays and tour packages, all in one place.</p></div></section>
+<main id="main" class="wrap" style="padding-bottom:40px">
+<div id="box"><div class="skel"></div><div class="skel"></div></div>
+</main>
+<footer class="foot"><div class="wrap"><p><a href="cabs.html">Book a cab</a> · <a href="stays.html">Find a stay</a> · <a href="tours.html">Tour packages</a> · <a href="policies.html">Fares &amp; cancellation</a> · <a href="privacy.html">Privacy</a></p></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})},inr=function(n){return "₹"+Math.round(+n||0).toLocaleString("en-IN")};
+function api(a,b,q){return fetch("api.php?a="+a+(q||""),{method:b?"POST":"GET",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok){var e=new Error(d.error||"Something went wrong.");e.status=r.status;throw e}return d})})}
+function fd(v){if(!v)return"";return new Date(String(v).slice(0,10)+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+var ST={requested:"Requested",confirmed:"Confirmed",ongoing:"On the way",completed:"Completed",cancelled:"Cancelled",rejected:"Not accepted",checked_in:"Checked in",no_show:"No-show"};
+function badge(s){return '<span class="status '+esc(s)+'">'+esc(ST[s]||s)+'</span>'}
+function login(msg){$("#box").innerHTML='<div class="card" style="max-width:420px"><h2 style="margin-top:0">Log in to see your bookings</h2>'+(msg?'<p class="err">'+esc(msg)+'</p>':'')+
+ '<label><span>Mobile number</span><input id="lp" inputmode="tel" maxlength="13" autocomplete="tel"></label><label><span>Password</span><input id="lw" type="password" autocomplete="current-password"></label>'+
+ '<button class="btn pri block" id="lb" style="margin-top:10px">Log in</button><p class="mut" style="margin-bottom:0">New here or forgot your password? <a href="./#trips">Sign up or reset it on the booking page</a>.</p></div>';
+ $("#lb").onclick=function(){var b=this;b.disabled=true;api("login",{phone:$("#lp").value.trim(),password:$("#lw").value,portal:"customer"}).then(load).catch(function(e){b.disabled=false;login(e.message)})}}
+function card(ic,title,sub,st,amt,href,cta){return '<a class="card bk" href="'+href+'"><span class="bk-ic" aria-hidden="true">'+ic+'</span><div class="bk-b"><div class="row"><b>'+title+'</b>'+badge(st)+'</div><div class="mut">'+sub+'</div><div class="row"><b>'+(amt?inr(amt):"")+'</b><span class="bk-go">'+cta+' →</span></div></div></a>'}
+function load(){$("#box").innerHTML='<div class="skel"></div><div class="skel"></div>';
+ api("me",null,"&portal=customer").then(function(u){if(!u){login();return}$("#out").hidden=false;
+  return Promise.all([api("v7_mytrips").catch(function(){return[]}),api("my_seats").catch(function(){return[]}),api("stay_mine").catch(function(){return[]}),api("tour_mine").catch(function(){return[]})]).then(function(r){
+   var trips=r[0]||[],seats=r[1]||[],stays=r[2]||[],tours=r[3]||[],act=["requested","confirmed","ongoing","checked_in"],items=[];
+   trips.forEach(function(b){items.push({d:b.trip_date,up:act.indexOf(b.status)>=0,h:card("🚖",esc(b.vehicle||"Cab")+" · "+esc(b.agency),esc(b.from_city||"")+(b.to_city?" → "+esc(b.to_city):"")+" · "+fd(b.trip_date)+(b.pickup_time?" "+esc(String(b.pickup_time).slice(0,5)):"")+(b.pin?" · PIN <b>"+esc(b.pin)+"</b>":""),b.status,b.amount||b.est_amount,"./#trips","Manage")})});
+   seats.forEach(function(b){items.push({d:b.depart_date,up:act.indexOf(b.status)>=0,h:card("💺",esc(b.from_city)+" → "+esc(b.to_city)+" · "+b.seats+" seat"+(b.seats>1?"s":""),esc(b.agency)+" · "+fd(b.depart_date)+" "+esc(String(b.depart_time||"").slice(0,5)),b.status,b.amount,"./#trips","Manage")})});
+   stays.forEach(function(b){items.push({d:b.checkin,up:act.indexOf(b.status)>=0,h:card("🏨",esc(b.stay),esc(b.room||"")+" · "+esc(b.city||"")+" · "+fd(b.checkin)+" – "+fd(b.checkout)+" · "+b.guests+" guest"+(b.guests>1?"s":""),b.status,b.amount,"stays.html#mine","Manage")})});
+   tours.forEach(function(b){items.push({d:b.travel_date,up:act.indexOf(b.status)>=0,h:card(esc(b.cover||"🧳"),esc(b.title),esc(b.agency)+" · "+fd(b.travel_date)+" · "+b.adults+" adult"+(b.adults>1?"s":"")+(+b.children?" + "+b.children+" child":""),b.status,b.total,"tours.html#mine","Manage")})});
+   var up=items.filter(function(x){return x.up}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))}),past=items.filter(function(x){return !x.up}).sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
+   if(!items.length){$("#box").innerHTML='<div class="card"><h2 style="margin-top:0">Hi '+esc(String(u.name||"").split(" ")[0])+', no bookings yet</h2><p class="mut">Plan your trip:</p><div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><a class="btn pri" href="cabs.html">🚖 Book a cab</a><a class="btn" href="stays.html">🏨 Find a stay</a><a class="btn" href="tours.html">🧳 Tour packages</a></div></div>';return}
+   $("#box").innerHTML=(up.length?'<h2>Upcoming</h2><div class="bkl">'+up.map(function(x){return x.h}).join("")+'</div>':'<div class="card"><p class="mut" style="margin:0">No upcoming bookings. <a href="cabs.html">Book a cab</a> · <a href="stays.html">Find a stay</a> · <a href="tours.html">Tour packages</a></p></div>')+
+    (past.length?'<h2>Past and cancelled</h2><div class="bkl">'+past.map(function(x){return x.h}).join("")+'</div>':"");
+  })}).catch(function(e){if(e.status===401||e.status===403)login();else $("#box").innerHTML='<div class="card">Could not load. '+esc(e.message)+'</div>'})}
+$("#out").onclick=function(){api("logout",{}).then(function(){location.reload()})};
+load();
+})();
+</script>
+<script src="assets/bot-kb.js"></script><script src="assets/bot.js"></script><script src="assets/yfx.js"></script>
+</body></html>

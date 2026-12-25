@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Travel events, melas and festivals – 99yatra</title>
+<meta name="description" content="Upcoming melas, Kumbh snan dates, festivals and travel expos. Plan early and book your cab with your travel agency on 99yatra.">
+<meta name="theme-color" content="#1A2550"><link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css"><link rel="stylesheet" href="assets/yfx.css?v=46"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="assets/ytheme.css?v=46"><link rel="stylesheet" href="assets/ysite.css?v=46"><script src="assets/ytheme.js?v=46"></script><link rel="canonical" href="https://99yatra.in/events.php">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:site_name" content="99yatra"><meta property="og:locale" content="en_IN"><meta property="og:locale:alternate" content="hi_IN"><meta property="og:type" content="website">
+<meta property="og:title" content="Travel events, melas and festivals – 99yatra"><meta property="og:description" content="Upcoming melas, Kumbh snan dates, festivals and travel expos. Plan early and book your cab with your travel agency on 99yatra."><meta property="og:url" content="https://99yatra.in/events.php">
+<meta property="og:image" content="https://99yatra.in/assets/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Travel events, melas and festivals – 99yatra">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Travel events, melas and festivals – 99yatra"><meta name="twitter:description" content="Upcoming melas, Kumbh snan dates, festivals and travel expos. Plan early and book your cab with your travel agency on 99yatra."><meta name="twitter:image" content="https://99yatra.in/assets/og-default.png">
+<meta name="geo.region" content="IN-MP"><meta name="geo.placename" content="Indore">
+<link rel="alternate" type="text/plain" title="LLM summary" href="https://99yatra.in/llms.txt">
+<script src="assets/track.js"></script>
+<style id="dialog-center-fix">dialog.sheet,dialog.modal,#sheet,#modal{position:fixed!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px!important;border:0!important;border-radius:0!important;background:rgba(0,0,0,0.62)!important;box-shadow:none!important;transform:none!important;animation:none!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;z-index:99999!important;}dialog.sheet[open],dialog.modal[open],#sheet[open],#modal[open]{display:flex!important;}dialog.sheet:not([open]),dialog.modal:not([open]),#sheet:not([open]),#modal:not([open]){display:none!important;}dialog.sheet::backdrop,dialog.modal::backdrop,#sheet::backdrop,#modal::backdrop{background:transparent!important;}#sheet .in,#modal .in{width:min(540px,100%)!important;max-height:86dvh!important;background:var(--card,#141b33)!important;color:var(--ink,#fff)!important;border-radius:20px!important;border:1px solid var(--line,#2c3555)!important;box-shadow:0 16px 48px rgba(0,0,0,0.55)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}#sheet .body,#modal .body{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;flex:1 1 auto!important;}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="./"><b>99यात्रा</b><small>Events</small></a>
+<nav class="nav" aria-label="Main"><a href="cabs.html">🚖 Cabs</a><a href="stays.html">🏨 Stays</a><a href="tours.html">🧳 Tours</a><a href="events.html" aria-current="page">📅 Events</a><a href="social.html">💬 Social</a><a href="bookings.html">🧾 My bookings</a></nav></header>
+<main id="main" class="wrap">
+ <section class="yx-evhero"><h1>📅 Melas, festivals &amp; travel events</h1><p>Big days mean big crowds and full cabs. Plan early and book your ride with a trusted agency.</p></section>
+ <div class="yx-filter" id="flt" role="tablist" aria-label="Filter events"></div>
+ <div class="yx-evgrid" id="list"><div class="card skel" style="height:140px"></div><div class="card skel" style="height:140px"></div><div class="card skel" style="height:140px"></div></div>
+ <p class="mut" style="font-size:14px">Dates are taken from official announcements and organisers. Always re-check before you travel.</p>
+</main>
+<footer class="foot"><div class="wrap"><p><a href="explore.php">Explore places</a> · <a href="cabs.html">Book a ride</a> · <a href="social.html">Social</a> · <a href="policies.html">Fares &amp; cancellation</a> · <a href="privacy.html">Privacy</a></p></div></footer>
+<script>
+(function(){
+var K={festival:"🎉 Festival",mela:"🛕 Mela / Kumbh",expo:"🏛️ Travel expo",yatra:"🚩 Yatra",other:"📌 Event"},all=[],cur="";
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var fd=function(v){return new Date(v+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})};
+function days(v){return Math.round((new Date(v+"T00:00:00")-new Date(new Date().toDateString()))/86400000)}
+function draw(){var l=all.filter(function(e){return !cur||e.kind===cur}),el=document.getElementById("list");
+ if(!l.length){el.innerHTML='<div class="card"><p class="mut" style="margin:0">No upcoming events here yet.</p></div>';return}
+ el.innerHTML=l.map(function(e){var n=days(e.starts),live=n<=0;var when=fd(e.starts)+(e.ends&&e.ends!==e.starts?" – "+fd(e.ends):"");
+  return '<article class="yx-ev"><span class="d'+(n<=30?" soon":"")+'">'+(live?"Happening now":n===1?"Tomorrow":"In "+n+" days")+'</span><span class="k">'+esc(K[e.kind]||K.other)+(e.city?" · "+esc(e.city):"")+'</span><h3>'+esc(e.title)+'</h3><div><b>'+esc(when)+'</b>'+(e.place?'<br><span class="mut">'+esc(e.place)+'</span>':'')+'</div>'+(e.body?'<p style="margin:4px 0 0">'+esc(e.body)+'</p>':'')+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px"><a class="btn pri sm" href="cabs.html">🚖 Book a cab</a>'+(e.link?'<a class="btn sm" href="'+esc(e.link)+'" target="_blank" rel="noopener">Official site ↗</a>':'')+'</div></article>'}).join("")}
+fetch("api.php?a=ev_public").then(function(r){return r.json()}).then(function(d){all=Array.isArray(d)?d:[];
+ var kinds=[""].concat(Object.keys(K).filter(function(k){return all.some(function(e){return e.kind===k})}));
+ document.getElementById("flt").innerHTML=kinds.map(function(k){return '<button data-k="'+k+'" class="'+(k===cur?"on":"")+'">'+(k?K[k]:"All")+'</button>'}).join("");
+ document.getElementById("flt").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;cur=b.dataset.k;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});draw()};draw()})
+ .catch(function(){document.getElementById("list").innerHTML='<div class="card"><p class="mut" style="margin:0">Could not load events. Please try again.</p></div>'});
+})();
+</script>
+<script src="assets/bot-kb.js"></script><script src="assets/bot.js"></script><script src="assets/yfx.js"></script>
+<script src="assets/ytr.js?v=46" defer></script>
+</body></html>

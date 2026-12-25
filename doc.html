@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><meta name="robots" content="noindex">
+<style>
+:root{--ink:#111;--mut:#555;--line:#E3E6EF;--g:#1A2550;--gold:#F5B731}
+*{box-sizing:border-box}body{margin:0;background:#F6F7FB;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.sheet{max-width:820px;margin:16px auto;background:#fff;padding:28px;border:1px solid var(--line)}
+h1{margin:0;font-size:24px;color:var(--g)}h2{font-size:15px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;font-size:14px}th{background:#F6F7FB}td.n,th.n{text-align:right}
+.tot{margin-left:auto;width:min(300px,100%)}.tot div{display:flex;justify-content:space-between;padding:3px 0}.tot .g{font-weight:700;border-top:2px solid var(--ink);margin-top:4px;padding-top:6px;font-size:17px}
+.mut{color:var(--mut)}.bar{max-width:820px;margin:12px auto;display:flex;gap:8px;padding:0 12px}.bar button{font:inherit;padding:9px 16px;border-radius:9px;border:0;background:var(--gold);cursor:pointer;font-weight:700}
+.line{border-bottom:1px solid #999;height:26px;margin:6px 0}.err{color:#b00}.sig{display:flex;gap:30px;margin-top:40px}.sig div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:13px}
+@page{size:A4 portrait;margin:12mm}@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar,#msg{display:none!important}.sheet{border:0;margin:0;max-width:none;width:100%;padding:0;box-shadow:none}}
+</style><link rel="stylesheet" href="assets/yfx.css?v=2"></head><body>
+<div class="bar"><button onclick="window.print()">Print or save as PDF</button><button id="acc" hidden>Accept this quotation</button></div>
+<div class="sheet" id="doc">Loading…</div><div class="bar mut" id="msg"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="assets/doc.js"></script><script src="assets/yfx.js"></script>
+</body></html>

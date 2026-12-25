@@ -1,0 +1,9 @@
+2026-12-10T16:06:16+05:30 admin2 migrate: SQLSTATE[42S21]: Column already exists: 1060 Duplicate column name 'perms'
+2026-12-10T16:06:16+05:30 admin2 migrate: SQLSTATE[42S21]: Column already exists: 1060 Duplicate column name 'perms'
+2026-12-10T16:06:16+05:30 admin2 migrate: SQLSTATE[42S21]: Column already exists: 1060 Duplicate column name 'perms'
+2026-12-10T16:06:16+05:30 safety migrate: SQLSTATE[42S21]: Column already exists: 1060 Duplicate column name 'verified'
+2026-12-10T16:06:16+05:30 safety migrate: SQLSTATE[42S21]: Column already exists: 1060 Duplicate column name 'verified_at'
+2026-12-10T16:06:16+05:30 invites migrate: SQLSTATE[42S21]: Column already exists: 1060 Duplicate column name 'invite_code'
+2026-12-10T16:06:16+05:30 stays migrate: SQLSTATE[42S21]: Column already exists: 1060 Duplicate column name 'instant'
+2026-12-10T16:06:16+05:30 stays migrate: SQLSTATE[42S21]: Column already exists: 1060 Duplicate column name 'instant'
+2026-12-10T18:35:04+05:30 PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 't.photo' in 'SELECT' @ admin2_actions.php:7

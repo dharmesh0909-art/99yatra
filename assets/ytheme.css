@@ -1,0 +1,72 @@
+/* 99yatra.in — one theme for the whole public site: the same colours, fonts, header and cards as the home page
+   (deep navy + gold, Plus Jakarta Sans, Playfair Display headings, dark by default, light when the visitor picks it).
+   Loaded LAST on every public page, after app.css / site.css / seo.css / yfx.css. */
+:root,html[data-theme=dark]{
+  --bg:#070C1E;--bg2:#0D1530;--card:#121B3A;--card2:#172349;--ink:#F4F7FF;--mut:#99A7CE;--line:rgba(255,255,255,.11);
+  --tint:#172349;--g:#0D1530;--g2:#FFCE5C;--gold:#F5B731;--gold2:#FFCE5C;--gold-d:#F5B731;--ok:#22C55E;--bad:#EF4444;--warn:#3a3012;
+  --glass:rgba(13,21,48,.78);--sh:0 18px 45px -18px rgba(0,0,0,.75);--yx-navy:#0D1530;--yx-deep:#070C1E;color-scheme:dark}
+html[data-theme=light]{
+  --bg:#F5F7FC;--bg2:#fff;--card:#fff;--card2:#F0F4FF;--ink:#0F172A;--mut:#5B6787;--line:rgba(15,23,42,.11);
+  --tint:#F0F4FF;--g:#1A2550;--g2:#3B5BDB;--gold-d:#8A6200;--ok:#15803D;--bad:#B91C1C;--warn:#FFF1CC;
+  --glass:rgba(255,255,255,.88);--sh:0 14px 36px -18px rgba(15,23,42,.2);color-scheme:light}
+
+body{background:var(--bg)!important;color:var(--ink)!important;font:15px/1.6 "Plus Jakarta Sans","Noto Sans Devanagari",system-ui,-apple-system,sans-serif!important}
+a{color:var(--g2)}
+h1,.hero h1,.seo-h1{font-family:"Playfair Display",Georgia,serif!important;font-weight:800!important;letter-spacing:-.01em}
+h2,h3,.seo-page h2{color:var(--ink)!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800}
+.mut,small.mut{color:var(--mut)!important}
+
+/* header = home topbar */
+header.bar,header.top{background:var(--glass)!important;background-image:none!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important}
+header.bar .nav a,header.top nav a{color:var(--mut)!important;font-weight:600;font-size:14px;border-radius:10px}
+header.bar .nav a:hover,header.top nav a:hover,header.top nav a[aria-current],header.bar .nav a[aria-current]{color:var(--ink)!important;background:rgba(245,183,49,.12)!important}
+.yt-brand{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;text-decoration:none!important}
+.yt-mark{width:42px;height:42px;border-radius:13px;flex:none;background:linear-gradient(135deg,#1A2550,#0A1026);border:1.5px solid rgba(245,183,49,.65);display:grid;place-items:center;box-shadow:0 8px 22px -6px rgba(245,183,49,.45)}
+.yt-txt b{display:block;font:800 20px/1.1 "Plus Jakarta Sans",sans-serif!important;letter-spacing:-.02em!important;background:linear-gradient(90deg,var(--ink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.yt-txt small{display:block;font:700 10px/1.3 "Plus Jakarta Sans",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--mut)!important;margin:0!important}
+
+/* hero = home hero */
+.hero{background-color:var(--bg)!important;background-image:radial-gradient(700px 340px at 80% 0%,rgba(245,183,49,.14),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(59,91,219,.18),transparent 60%)!important;color:var(--ink)!important}
+.hero:after{background:var(--bg)!important}
+.hero p,.hero .meta{color:var(--mut)!important}
+.hero h1{color:var(--ink)!important}
+html[data-theme=light] .hero h1{color:#0F172A!important}
+
+/* cards, panels, tables, inputs */
+.card,.seo-card,.s4-box,.s4-rev,.seo-faq details,.seo-table,.panel,.box,.tile,dialog,.modal,.sheet{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--sh)}
+.card,.seo-card{border-radius:18px!important}
+.seo-card:hover,.card a:hover{border-color:rgba(245,183,49,.55)!important}
+.seo-card b,.s4-boxp,.seo-faq summary{color:var(--ink)!important}
+.seo-table th{background:var(--card2)!important;color:var(--gold)!important}
+.seo-table td,.seo-table th{border-color:var(--line)!important}
+.seo-facts li,.seo-chips a,.seo-share a,.seo-share button,.s4-amg li,.s4-amg span,.pill,.chip{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.seo-facts-hero li{background:rgba(245,183,49,.1)!important;border-color:rgba(245,183,49,.45)!important}
+.seo-chips a:hover,.seo-share a:hover,.seo-share button:hover{border-color:var(--gold)!important;background:rgba(245,183,49,.12)!important}
+.seo-crumbs,.seo-crumbs a{color:var(--mut)!important}
+input,select,textarea{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px}
+input::placeholder,textarea::placeholder{color:var(--mut)!important}
+.btn:not(.pri){background:var(--card2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.btn.pri,button.pri{background:linear-gradient(135deg,var(--gold2),var(--gold))!important;color:var(--gold-ink,#111936)!important;border-color:transparent!important}
+footer,.foot{background:var(--bg2)!important;color:var(--mut)!important;border-top:1px solid var(--line)!important}
+footer a,.foot a{color:var(--ink)!important}
+hr{border-color:var(--line)}
+html[data-theme=light] .hero label,html[data-theme=light] .hero .lbl,html[data-theme=light] .hero small{color:var(--ink)!important}
+html[data-theme=light] .hero .yx-dots i{background:color-mix(in srgb,var(--ink) 35%,transparent)}
+
+
+/*global-dialog-fix*/
+dialog[open]{
+  position:fixed!important;inset:0!important;margin:auto!important;
+  transform:none!important;animation:none!important;
+  max-width:min(540px,92vw)!important;max-height:86dvh!important;
+  border-radius:20px!important;z-index:99999!important;
+}
+dialog#sheet[open],dialog#modal[open],dialog#dlg.sheet[open]{
+  width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:12px!important;border:0!important;border-radius:0!important;
+  background:rgba(0,0,0,0.62)!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;
+}
+/*end-global-dialog-fix*/

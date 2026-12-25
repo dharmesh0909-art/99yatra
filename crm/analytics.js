@@ -1,0 +1,40 @@
+/* 99yatra CRM v7.9 — 📈 Visitors: what guests and customers search for, what they don't find, where they come from. Admin only. */
+(function(){
+if(!TABS.admin.includes("visitors"))TABS.admin.splice(1,0,"visitors");
+NAME.visitors="📈 Visitors";
+let DAYS=7,VIEW="overview";
+const n=x=>(+x||0).toLocaleString("en-IN"),pct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
+const CAT={stays:"Stays",tours:"Tours",cabs:"Cabs",seats:"Shared seats",agencies:"Agencies",agency:"Agency page",account:"Account"};
+function bars(title,rows,label=r=>r.k,val=r=>+r.visitors,unit="visitors"){
+ if(!rows||!rows.length)return `<div class="card"><h4 style="margin:0 0 6px">${title}</h4><p class="mut" style="margin:0">No data yet.</p></div>`;
+ const mx=Math.max(...rows.map(val))||1;
+ return `<div class="card"><h4 style="margin:0 0 8px">${title}</h4>${rows.map(r=>`<div style="display:grid;grid-template-columns:minmax(90px,38%) 1fr 70px;gap:8px;align-items:center;margin:5px 0;font-size:14px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(label(r)||"—")}">${esc(label(r)||"—")}</span><span style="height:10px;border-radius:5px;background:var(--gold,#F5B731);width:${Math.max(3,100*val(r)/mx)}%"></span><span class="mut" style="text-align:right">${n(val(r))}</span></div>`).join("")}<p class="mut" style="font-size:12px;margin:6px 0 0">${unit}</p></div>`}
+function line(rows){if(!rows||rows.length<2)return"";const W=640,H=150,mx=Math.max(...rows.map(r=>+r.visitors))||1,X=i=>20+i*(W-40)/(rows.length-1),Y=v=>H-24-(H-44)*v/mx;
+ return `<div class="card"><h4 style="margin:0 0 6px">Visitors per day</h4><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><polyline fill="none" stroke="#3B4D9A" stroke-width="3" points="${rows.map((r,i)=>X(i)+","+Y(+r.visitors)).join(" ")}"/>${rows.map((r,i)=>`<circle cx="${X(i)}" cy="${Y(+r.visitors)}" r="3" fill="#F5B731"><title>${r.d}: ${r.visitors} visitors, ${r.searches} searches, ${r.bookings} bookings</title></circle>`).join("")}${rows.length<=31?rows.map((r,i)=>i%Math.ceil(rows.length/8)===0?`<text x="${X(i)}" y="${H-6}" font-size="10" text-anchor="middle" fill="#667">${String(r.d).slice(5)}</text>`:"").join(""):""}</svg></div>`}
+function hours(rows){const h=Array(24).fill(0);(rows||[]).forEach(r=>h[+r.h]=+r.visitors);const mx=Math.max(...h)||1;
+ return `<div class="card"><h4 style="margin:0 0 8px">Busy hours (India time)</h4><div style="display:flex;align-items:flex-end;gap:3px;height:90px">${h.map((v,i)=>`<div title="${i}:00 — ${v} visitors" style="flex:1;background:${v?"#3B4D9A":"#e6e8f2"};height:${Math.max(4,86*v/mx)}px;border-radius:3px 3px 0 0"></div>`).join("")}</div><div class="row mut" style="font-size:11px"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div></div>`}
+function funnel(f){const st=[["Visited",f.v],["Searched or browsed",f.s],["Opened a listing",f.i],["Checked a price",f.q],["Booked",f.b]],mx=+f.v||1;
+ return `<div class="card"><h4 style="margin:0 0 8px">Booking funnel (unique visitors)</h4>${st.map(([l,v],i)=>`<div style="margin:6px 0"><div class="row" style="font-size:14px"><span>${l}</span><b>${n(v)} <span class="mut" style="font-weight:400">${i?pct(v,st[i-1][1])+" of previous":""}</span></b></div><div style="height:12px;border-radius:6px;background:#e6e8f2"><div style="height:12px;border-radius:6px;background:${i===4?"#17733a":"#3B4D9A"};width:${Math.max(2,100*(+v||0)/mx)}%"></div></div></div>`).join("")}</div>`}
+const kpi=(l,v,s)=>`<div class="card" style="margin:0"><div class="mut" style="font-size:13px">${l}</div><b style="font-size:24px">${v}</b>${s?`<div class="mut" style="font-size:12px">${s}</div>`:""}</div>`;
+const grid=h=>`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">${h}</div>`;
+
+V.visitors=async()=>{
+ const head=`<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px"><h3 style="margin:0">📈 Visitors</h3><span>${[1,7,30,90,365].map(d=>`<button class="${d===DAYS?"cta":"ghost"}" onclick="anDays(${d})">${d===1?"Today":d===365?"1 year":d+" days"}</button>`).join(" ")}</span></div>
+  <div class="row" style="justify-content:flex-start;gap:8px;margin-top:8px;flex-wrap:wrap">${[["overview","Overview"],["search","What they search"],["people","Where they're from"],["list","Visitor list"]].map(([k,l])=>`<button class="${k===VIEW?"cta":"ghost"}" onclick="anView('${k}')">${l}</button>`).join("")}<a class="ghost" href="../api.php?a=an_export&days=${DAYS}" style="margin-left:auto">⬇ Download CSV</a></div></div>`;
+ if(VIEW==="list"){const l=await api("an_visitors",{days:DAYS});
+  return head+tbl(["Last seen","Visitor","Location","Device","IP","Came from","Pages","Searches","Booked","Recent searches"],l.map(x=>[esc(String(x.last_seen).slice(5,16)),x.uid?`<b>${esc(x.name||"Customer")}</b>`:`<span class="mut">Guest ${esc(x.vid.slice(0,6))}</span>`,esc([x.city,x.region,x.country].filter(Boolean).join(", ")||"—")+(x.isp?`<br><span class="mut" style="font-size:12px">${esc(x.isp)}</span>`:""),esc(x.dev||"")+" · "+esc(x.os||""),esc(x.ip||"—"),esc(x.ref||"Direct"),x.views,x.searches,+x.bookings?`<span class="tag ok">${x.bookings}</span>`:"—",`<span style="font-size:12px">${esc(x.searched||"")}</span>`]))}
+ const d=await api("an_summary",{days:DAYS}),k=d.kpi;
+ const res=d.unresolved?`<div class="card" style="background:#fff8e6"><b>${n(d.unresolved)}</b> IP addresses don't have a location yet. <button class="ghost" onclick="anResolve(this)">Look up locations</button> <span class="mut" style="font-size:12px">(up to 40 at a time; the free lookup allows about 1,000 a day)</span></div>`:"";
+ if(VIEW==="search")return head+
+  `<div class="card"><h4 style="margin:0 0 4px">🔎 Searched but not found</h4><p class="mut" style="margin:0 0 8px">Searches that showed no results. These are places, types of stay or services to add next.</p>`+(d.not_found.length?tbl(["What they looked for","In","Times","Visitors","Last"],d.not_found.map(x=>[`<b>${esc(x.q||"(filters only)")}</b>`,esc(CAT[x.cat]||x.cat||""),x.n,x.visitors,esc(String(x.last).slice(5,16))])):'<p class="mut">Nothing yet. 👍</p>')+`</div>`+
+  `<div class="card"><h4 style="margin:0 0 8px">Top searches</h4>`+(d.top_searches.length?tbl(["Search","In","Times","Visitors","Avg results","No results"],d.top_searches.map(x=>[esc(x.q),esc(CAT[x.cat]||x.cat||""),x.n,x.visitors,x.avg_results??"—",+x.zero?`<span class="tag bad">${x.zero}</span>`:"0"])):'<p class="mut">No searches yet.</p>')+`</div>`+
+  grid(bars("Most opened listings",d.items,r=>r.name+" ("+(CAT[r.cat]||r.cat)+")")+bars("Interest by section",d.categories,r=>CAT[r.k]||r.k));
+ if(VIEW==="people")return head+res+grid(bars("Cities",d.cities)+bars("States",d.regions)+bars("Countries",d.countries)+bars("Internet provider",d.isps)+bars("Device",d.devices)+bars("Phone / computer system",d.os)+bars("Browser",d.browsers)+bars("Language",d.langs)+bars("Time zone",d.tz)+bars("Came from (website)",d.refs)+bars("Campaigns (utm)",d.utm))+
+  `<p class="mut" style="font-size:12px">Location comes from the visitor's IP address, so it is approximate (usually the city of their internet provider). IP addresses are removed after 90 days.</p>`;
+ return head+res+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">`+
+  kpi("Visitors",n(k.visitors),n(k.loggedin)+" signed in")+kpi("Page views",n(k.views),n(k.sessions)+" visits")+kpi("Searches / browsing",n(k.searches),`${n(k.zero)} found nothing`)+kpi("Listings opened",n(k.items))+kpi("Prices checked",n(k.quotes))+kpi("Bookings",n(k.bookings),pct(d.funnel.b,d.funnel.v)+" of visitors")+kpi("Call / WhatsApp taps",n(k.contacts))+`</div>`+
+  grid(funnel(d.funnel)+line(d.daily))+grid(hours(d.hours)+bars("Top pages",d.pages,r=>r.k)+bars("Top cities",d.cities.slice(0,8))+bars("Came from",d.refs.slice(0,8)));
+};
+window.anDays=x=>{DAYS=x;go()};window.anView=x=>{VIEW=x;go()};
+window.anResolve=async b=>{b.disabled=true;b.textContent="Looking up…";try{const r=await api("an_resolve",{});toast(`Looked up ${r.looked_up}. ${r.left} left.`);go()}catch(e){toast(e.message);b.disabled=false}};
+})();

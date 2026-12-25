@@ -1,0 +1,52 @@
+/* 99yatra — styles for the server-rendered SEO pages (stay, tour, agency, city, events, explore) */
+.seo-page{padding-top:14px;padding-bottom:40px}
+.seo-crumbs{font-size:13px;color:var(--mut,#6b7280);padding:10px 0 0}
+.seo-crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.seo-crumbs li+li:before{content:"›";margin:0 6px;opacity:.6}
+.seo-crumbs a{color:inherit}
+.seo-h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:6px 0 6px;color:#1A2550}
+.seo-page h2{font-size:20px;margin:26px 0 10px;color:#1A2550}
+.seo-facts{list-style:none;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px}
+.seo-facts li{background:#fff;border:1px solid #e5e7f0;border-radius:999px;padding:6px 12px;font-size:14px}
+.seo-facts-hero li{background:rgba(255,255,255,.12);border-color:rgba(245,183,49,.45);color:#fff}
+.seo-list{columns:2;column-gap:24px;padding-left:18px}
+.seo-links{padding-left:18px;line-height:1.9}
+.seo-cols{columns:2;column-gap:28px}
+@media(max-width:640px){.seo-list,.seo-cols{columns:1}}
+.seo-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+.seo-table th,.seo-table td{padding:10px 12px;border-bottom:1px solid #eef0f6;text-align:left;vertical-align:top}
+.seo-table th{background:#1A2550;color:#fff;font-weight:600}
+.seo-faq details{background:#fff;border:1px solid #e5e7f0;border-radius:12px;padding:12px 14px;margin:8px 0}
+.seo-faq summary{cursor:pointer;font-weight:600;color:#1A2550}
+.seo-faq p{margin:8px 0 0}
+.seo-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 6px}
+.seo-share a,.seo-share button{border:1px solid #d9dcea;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;color:#1A2550;text-decoration:none;cursor:pointer}
+.seo-share a:hover,.seo-share button:hover{border-color:#F5B731;background:#fff8e6}
+.seo-cities{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.seo-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
+.seo-chips a{background:#fff;border:1px solid #e5e7f0;border-radius:999px;padding:8px 14px;text-decoration:none;color:#1A2550;font-weight:600}
+.seo-chips a:hover{border-color:#F5B731}
+.seo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.seo-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.seo-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,37,80,.12)}
+.seo-card b{color:#1A2550}
+.seo-gal,.s4-gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:150px;gap:6px;border-radius:16px;overflow:hidden;margin:10px 0}
+.seo-gal img,.s4-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.seo-gal img:first-child,.s4-gal img:first-child{grid-row:span 2}
+@media(max-width:640px){.seo-gal,.s4-gal{grid-template-columns:1fr 1fr;grid-auto-rows:120px}}
+.s4-dgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+@media(max-width:860px){.s4-dgrid{grid-template-columns:1fr}}
+.s4-box{position:sticky;top:76px;background:#fff;border:1px solid #e5e7f0;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(26,37,80,.08)}
+.s4-boxp{font-size:24px;font-weight:800;color:#1A2550}
+.s4-amg{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.s4-amg li,.s4-amg span{background:#f4f5fb;border-radius:8px;padding:6px 10px;font-size:14px}
+.s4-revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.s4-rev{background:#fff;border:1px solid #e5e7f0;border-radius:12px;padding:12px}
+.s4-rev p{margin:6px 0 0}
+.s4-st{color:#F5B731}
+.t3-cov{font-size:44px}
+.t3-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.t3-two{grid-template-columns:1fr}}
+.t3-ok{color:#15803d}.t3-no{color:#b91c1c}
+.t3-it{border-left:3px solid #F5B731;padding:4px 0 4px 12px;margin:10px 0}
+.btn.block{display:block;width:100%;text-align:center;box-sizing:border-box}
